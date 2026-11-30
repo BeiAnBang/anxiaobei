@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="备案邦标志（深色背景）">
+  <path d="M256 40 L440 146 V366 L256 472 L72 366 V146 Z"
+        fill="#F7F9F8" stroke="#F7F9F8" stroke-width="24" stroke-linejoin="round"/>
+  <rect x="190" y="132" width="148" height="256" rx="20" fill="#16343C"/>
+  <path d="M282 132 H338 V188 Z" fill="#2E4C54"/>
+  <path d="M212 222 H298 M212 256 H298 M212 290 H276"
+        stroke="#6F8A8E" stroke-width="12" stroke-linecap="round"/>
+  <path d="M212 320 L246 354 L318 270"
+        fill="none" stroke="#E0A94E" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
