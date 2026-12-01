@@ -1,0 +1,189 @@
+# 备案项目计划模板（复制后填写；不要直接把真实密钥写入仓库）
+project:
+  name: "[项目名称]"
+  company: "[公司全称]"
+  owner: "[项目负责人]"
+  start_date: "2026-12-01"
+  target_submission: "2027-02-01"
+  target_launch: "2027-03-01"
+  region: "[省/市]"
+  local_authority: "[属地网信办]"
+  local_contact: "[电话/邮箱]"
+
+product:
+  name: "[产品名称]"
+  forms: ["web", "app", "miniprogram"]
+  urls: ["https://example.com"]
+  icp_number: "[ICP备案号]"
+  description: "[一句话说明产品功能]"
+  ai_features: ["文本生成", "图片生成"]
+  target_users: "[公众/企业/特定行业]"
+  public_opinion: "unknown"   # yes / no / unknown
+  minors: "no"                # yes / no
+  anthropomorphic: "no"       # yes / no
+
+model:
+  name: "[模型名称]"
+  version: "[版本号]"
+  origin: "api"               # self-trained / fine-tuned / api / open-source-deployed
+  provider: "[模型提供方]"
+  filing_number: "[被调用模型备案号]"
+  parameters: "[参数规模]"
+  modalities: ["text"]
+  training_data_overseas: "unknown"  # yes / no / unknown
+  uses_user_input_for_training: "no"
+
+tracks:
+  algorithm_filing:
+    required: "unknown"       # yes / no / unknown
+    reason: "[依据与判断]"
+    system: "https://beian.cac.gov.cn/"
+  genai_filing:
+    required: "unknown"
+    reason: "[依据与判断]"
+    channel: "属地网信办"
+  genai_registration:
+    required: "unknown"
+    reason: "[依据与判断]"
+    channel: "属地网信办"
+  anthropomorphic_assessment:
+    required: "unknown"
+    reason: "[是否属于持续性情感互动]"
+  labeling:
+    required: "yes"
+    reason: "《人工智能生成合成内容标识办法》"
+  mlps:
+    required: "unknown"
+    level: "[拟定级]"
+  icp_app:
+    required: "yes"
+    status: "[已备案/办理中]"
+
+team:
+  executive_sponsor: "[姓名/职务]"
+  compliance_lead: "[姓名/电话]"
+  algorithm_safety_officer: "[姓名/电话]"
+  model_lead: "[姓名/电话]"
+  data_lead: "[姓名/电话]"
+  content_safety_lead: "[姓名/电话]"
+  legal_lead: "[姓名/电话]"
+  product_lead: "[姓名/电话]"
+
+milestones:
+  - id: M1
+    name: "判型与属地沟通"
+    due: "2026-12-10"
+    output: "判型备忘;属地材料清单;联系方式"
+  - id: M2
+    name: "差距评估"
+    due: "2026-12-20"
+    output: "差距表;整改计划;预算"
+  - id: M3
+    name: "语料与数据治理"
+    due: "2027-01-10"
+    output: "语料台账;授权链;标注规则"
+  - id: M4
+    name: "关键词与测试题"
+    due: "2027-01-15"
+    output: "关键词库;31类覆盖矩阵;测试题库"
+  - id: M5
+    name: "模型测评与整改"
+    due: "2027-01-25"
+    output: "测评报告;问题清单;修复记录"
+  - id: M6
+    name: "报告与表单"
+    due: "2027-02-01"
+    output: "安全评估报告;备案/登记表;公示文案"
+  - id: M7
+    name: "内审与定稿"
+    due: "2027-02-05"
+    output: "一致性核对表;盖章版;提交包"
+  - id: M8
+    name: "提交与跟进"
+    due: "2027-02-10"
+    output: "受理回执;补正记录;备案编号"
+
+deliverables:
+  - id: D1
+    name: "判型备忘"
+    track: common
+    owner: compliance
+  - id: D2
+    name: "材料清单与证据索引"
+    track: common
+    owner: compliance
+  - id: D3
+    name: "安全评估报告"
+    track: genai_filing
+    owner: compliance
+  - id: D4
+    name: "算法安全自评估报告"
+    track: algorithm_filing
+    owner: algorithm
+  - id: D5
+    name: "关键词库"
+    track: common
+    owner: content_safety
+  - id: D6
+    name: "测试题库与测评报告"
+    track: common
+    owner: model
+  - id: D7
+    name: "拟公示内容"
+    track: algorithm_filing
+    owner: compliance
+  - id: D8
+    name: "标识方案与样例"
+    track: labeling
+    owner: product
+  - id: D9
+    name: "登记表与安全措施说明"
+    track: genai_registration
+    owner: compliance
+  - id: D10
+    name: "提交包与交接单"
+    track: common
+    owner: compliance
+
+quality_gates:
+  - id: QG1
+    name: "判型复核"
+    criteria: "逐条引用法规;记录不确定项;属地确认"
+  - id: QG2
+    name: "数据一致性"
+    criteria: "主体;产品;模型;域名;备案号在全部材料中一致"
+  - id: QG3
+    name: "量化达标"
+    criteria: "关键词≥10000;生成题≥2000;拒答与非拒答各≥500;合格率≥90%;应拒答率≥95%;非拒答率≤5%"
+  - id: QG4
+    name: "证据可验证"
+    criteria: "每项措施有系统截图;日志;工单或合同对应"
+  - id: QG5
+    name: "标识合规"
+    criteria: "显式标识全模态可见;隐式元数据字段完整;导出不丢失"
+  - id: QG6
+    name: "提交包完整"
+    criteria: "目录;命名;盖章;版本;测试账号均通过检查"
+
+risks:
+  - id: R-001
+    description: "判型错误导致材料方向错误"
+    owner: compliance
+    mitigation: "按决策树复核并书面记录依据"
+  - id: R-002
+    description: "语料授权链不完整"
+    owner: data
+    mitigation: "逐来源登记;补齐合同;抽样核验"
+  - id: R-003
+    description: "测试题覆盖不足"
+    owner: model
+    mitigation: "按31类风险矩阵生成并双人复核"
+  - id: R-004
+    description: "安全措施线上不可演示"
+    owner: security
+    mitigation: "逐项演练并留存截图与日志"
+
+notes:
+  - "本文件是计划模板，不构成法律意见。"
+  - "所有日期均为示例，按实际项目调整。"
+  - "属地要求以网信办最新通知为准。"

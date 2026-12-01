@@ -1,0 +1,29 @@
+# 许可
+
+Copyright (c) 2026 BeiAnBang
+
+案小备仓库采用分范围许可：
+
+## 文档、规则、模板与示例
+
+`README.md`、`SKILL.md`、`references/`、`examples/` 下的文字、表格、模板与示例，采用 **Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）**。
+
+- 许可全文：<https://creativecommons.org/licenses/by-sa/4.0/legalcode>
+- 你可以复制、修改、分发，但需保留署名、注明修改，并以相同许可分享。
+
+## 代码与脚本
+
+`scripts/` 下的代码采用 **Apache License 2.0**。
+
+- 许可全文：<https://www.apache.org/licenses/LICENSE-2.0>
+- 除非另有说明，提交的代码默认按 Apache-2.0 授权。
+
+## 第三方与参考材料
+
+- 本仓库基于 [bettermen/algorithm-filing](https://github.com/bettermen/algorithm-filing)（MIT）的部分思路与结构扩展；原项目版权归其作者所有，MIT 许可文本见原仓库。
+- 法规、国家标准、官方公告、官方模板的版权归原权利人；本仓库仅作引用、索引与实务解读，不主张对官方文本的版权。
+- 引用的第三方指南、文章、图片，按原许可使用；如权利人认为使用不当，请联系删除。
+
+## 免责声明
+
+本仓库提供合规申报辅助与材料示例，不构成法律意见，不代替主管部门审核，不承诺备案/登记结果。使用前请核对官方最新文本与属地要求。

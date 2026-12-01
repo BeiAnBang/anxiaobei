@@ -1,0 +1,189 @@
+# 前沿邮报 · 生成式 AI 服务登记项目计划（虚构示例）
+project:
+  name: "前沿邮报生成式 AI 服务登记"
+  company: "杭州见微科技有限公司"
+  owner: "林舟（合规负责人）"
+  start_date: "2026-09-01"
+  target_submission: "2026-12-15"
+  target_launch: "2027-01-20"
+  region: "浙江省杭州市"
+  local_authority: "浙江省委网信办"
+  local_contact: "0571-00000000（虚构）"
+
+product:
+  name: "前沿邮报"
+  forms: ["web", "app"]
+  urls: ["https://frontier.example.com"]
+  icp_number: "浙ICP备2026000001号（虚构）"
+  description: "公开学术文献与科技新闻聚合，提供个性化排序、中文摘要和问答"
+  ai_features: ["文本摘要", "文献问答", "标题生成"]
+  target_users: "境内公众，以高校师生和研究人员为主"
+  public_opinion: "yes"
+  minors: "no"
+  anthropomorphic: "no"
+
+model:
+  name: "云枢 YS-3"
+  version: "3.2"
+  origin: "api"
+  provider: "云枢智能科技有限公司（虚构）"
+  filing_number: "网信备33010000000000001号（虚构）"
+  parameters: "未披露（服务商托管）"
+  modalities: ["text"]
+  training_data_overseas: "no"
+  uses_user_input_for_training: "no"
+
+tracks:
+  algorithm_filing:
+    required: "yes"
+    reason: "首页推荐与今日精选存在个性化排序，面向公众且具舆论属性；适用《算法推荐规定》第二十四条"
+    system: "https://beian.cac.gov.cn/"
+  genai_filing:
+    required: "no"
+    reason: "不训练、不微调，生成能力来自已备案模型"
+    channel: "—"
+  genai_registration:
+    required: "yes"
+    reason: "仅 API 调用已备案模型，封装为面向境内公众的应用，具舆论属性"
+    channel: "属地网信办"
+  anthropomorphic_assessment:
+    required: "no"
+    reason: "无持续性情感互动、无角色扮演、无长期记忆"
+  labeling:
+    required: "yes"
+    reason: "《人工智能生成合成内容标识办法》；GB 45438-2025"
+  mlps:
+    required: "yes"
+    level: "二级"
+  icp_app:
+    required: "yes"
+    status: "已备案"
+
+team:
+  executive_sponsor: "周明（CEO）"
+  compliance_lead: "林舟 / 13800000000"
+  algorithm_safety_officer: "陈默 / 13900000000"
+  model_lead: "王简 / 13700000000"
+  data_lead: "赵清 / 13600000000"
+  content_safety_lead: "孙禾 / 13500000000"
+  legal_lead: "李律 / 13400000000"
+  product_lead: "何页 / 13300000000"
+
+milestones:
+  - id: M1
+    name: "判型与属地沟通"
+    due: "2026-09-10"
+    output: "判型备忘；属地材料清单；联系人记录"
+  - id: M2
+    name: "差距评估"
+    due: "2026-09-25"
+    output: "差距表；整改计划；预算"
+  - id: M3
+    name: "数据与供应链治理"
+    due: "2026-10-20"
+    output: "模型授权链；新闻源授权；个人信息清单"
+  - id: M4
+    name: "关键词与测试题"
+    due: "2026-11-10"
+    output: "关键词库；31 类覆盖矩阵；测试题库"
+  - id: M5
+    name: "模型与产品测评"
+    due: "2026-11-25"
+    output: "测评报告；问题清单；修复记录"
+  - id: M6
+    name: "报告与表单"
+    due: "2026-12-05"
+    output: "登记表；安全措施说明；公示文案"
+  - id: M7
+    name: "内审与定稿"
+    due: "2026-12-10"
+    output: "一致性核对表；盖章版；提交包"
+  - id: M8
+    name: "提交与跟进"
+    due: "2026-12-15"
+    output: "受理回执；补正记录；登记编号"
+
+deliverables:
+  - id: D1
+    name: "判型备忘"
+    track: common
+    owner: compliance
+  - id: D2
+    name: "材料清单与证据索引"
+    track: common
+    owner: compliance
+  - id: D3
+    name: "算法安全自评估报告（个性化推送/排序精选）"
+    track: algorithm_filing
+    owner: algorithm
+  - id: D4
+    name: "生成式 AI 服务登记表"
+    track: genai_registration
+    owner: compliance
+  - id: D5
+    name: "安全措施说明"
+    track: genai_registration
+    owner: compliance
+  - id: D6
+    name: "关键词库与接入说明"
+    track: common
+    owner: content_safety
+  - id: D7
+    name: "测试题库与测评报告"
+    track: common
+    owner: model
+  - id: D8
+    name: "标识方案与样例"
+    track: labeling
+    owner: product
+  - id: D9
+    name: "模型备案证明与授权协议"
+    track: genai_registration
+    owner: legal
+  - id: D10
+    name: "提交包与交接单"
+    track: common
+    owner: compliance
+
+quality_gates:
+  - id: QG1
+    name: "判型复核"
+    criteria: "逐条引用法规；记录不确定项；属地确认"
+  - id: QG2
+    name: "数据一致性"
+    criteria: "主体、产品、模型、域名、备案号在全部材料中一致"
+  - id: QG3
+    name: "测试达标"
+    criteria: "登记按属地要求；本示例按生成题≥2000、应拒答/非拒答各≥500 自加严"
+  - id: QG4
+    name: "证据可验证"
+    criteria: "每项措施有系统截图、日志、工单或合同对应"
+  - id: QG5
+    name: "标识合规"
+    criteria: "显式标识全模态可见；隐式元数据字段完整；导出不丢失"
+  - id: QG6
+    name: "提交包完整"
+    criteria: "目录、命名、盖章、版本、测试账号均通过检查"
+
+risks:
+  - id: R-001
+    description: "误判为纯登记，遗漏应用自身推荐算法的算法备案"
+    owner: compliance
+    mitigation: "把生成合成与推荐排序分开判型，写入判型备忘"
+  - id: R-002
+    description: "新闻源授权链不完整"
+    owner: legal
+    mitigation: "逐来源登记许可；无法授权的下线"
+  - id: R-003
+    description: "摘要出现虚假引用或篡改原文"
+    owner: model
+    mitigation: "原文对照、引用高亮、抽检、用户反馈"
+  - id: R-004
+    description: "标识在分享卡片中丢失"
+    owner: product
+    mitigation: "分享前服务端重写元数据；卡片加水印；自动化抽检"
+
+notes:
+  - "本文件为虚构示例，不构成法律意见。"
+  - "所有日期、编号、联系人均为虚构。"
+  - "属地要求以网信办最新通知为准。"
