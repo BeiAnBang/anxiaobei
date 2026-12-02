@@ -1,0 +1,2 @@
+label_id,modality,channel,explicit_label,implicit_label,export_check,screenshot,version,owner,status,notes
+LBL-001,text,网页结果卡片,结果卡片“AI生成”标签,ProduceID写入元数据,导出TXT保留,shot-001.png,V1.0,产品组,已通过,示例行；使用时删除

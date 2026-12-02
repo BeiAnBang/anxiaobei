@@ -1,0 +1,2 @@
+complaint_id,received_at,channel,user_type,category,description,severity,handling,response_at,closed_at,owner,status,notes
+CMP-001,2026-12-01 10:00,App内反馈,普通用户,内容错误,示例：摘要与原文不符,中,已核对并更正,2026-12-01 14:00,2026-12-02 10:00,客服组,已办结,示例行；使用时删除

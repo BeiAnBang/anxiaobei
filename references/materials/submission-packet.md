@@ -3,6 +3,7 @@
 > 目标：审核员打开压缩包，能在 3 分钟内找到任何一份材料；补正时能只替换对应文件，不破坏整体结构。
 >
 > 可用脚本：`python3 scripts/build_packet.py --evidence 你的台账.csv --source-dir ./materials --output ./提交包 --strict`；组包后用 `python3 scripts/validate_pack.py --evidence 你的台账.csv --packet ./提交包` 核对台账与文件是否对得上。
+> 模板与台账总索引：[references/templates/README.md](../templates/README.md)；全流程走查：[end-to-end-walkthrough.md](../workflow/end-to-end-walkthrough.md)。
 
 ---
 

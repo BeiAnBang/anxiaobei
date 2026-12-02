@@ -16,6 +16,28 @@
 | E. 标识合规 | 所有生成合成服务 | 第七节（所有路径都要） |
 
 > 路径可以叠加。不要只选一条就以为覆盖全部义务。
+> 模板与台账总索引：[references/templates/README.md](../templates/README.md)。
+
+### 模板导航（按材料类型）
+
+| 材料类型 | 对应模板 |
+|---|---|
+| 主体授权、承诺、任命 | [T-07 授权委托书/承诺书/任命文件](../templates/documents/07-authorization-letters.md) |
+| 语料来源与授权 | [T-01 语料台账](../templates/documents/01-corpus-ledger.md) + [corpus-ledger.csv](../templates/ledgers/corpus-ledger.csv) |
+| 模型授权链 | [T-08 被调用模型授权链](../templates/documents/08-model-authorization-chain.md) |
+| 算法责任与制度 | [T-09 落实算法安全主体责任](../templates/documents/09-algorithm-responsibility.md) |
+| 算法技术方案 | [T-11 算法技术方案](../templates/documents/11-algorithm-technical-spec.md) |
+| 模型技术说明 | [T-12 模型技术说明](../templates/documents/12-model-technical-spec.md) |
+| 测试报告 | [T-05 生成内容安全测试报告](../templates/documents/05-test-report.md) |
+| 标识方案 | [T-02 AI 标识方案](../templates/documents/02-labeling-plan.md) + [label-inventory.csv](../templates/ledgers/label-inventory.csv) |
+| 应急预案 | [T-03 安全事件应急预案](../templates/documents/03-emergency-plan.md) + [incident-ledger.csv](../templates/ledgers/incident-ledger.csv) |
+| 投诉处理 | [T-04 投诉举报处理制度](../templates/documents/04-complaint-handling.md) + [complaint-ledger.csv](../templates/ledgers/complaint-ledger.csv) |
+| 未成年人/老年人保护 | [T-06 未成年人、老年人保护方案](../templates/documents/06-minor-protection.md) |
+| 个人信息保护影响评估 | [T-13 PIPIA](../templates/documents/13-pipia.md) |
+| 内容审核制度与规程 | [T-14 内容安全审核制度](../templates/documents/14-content-moderation.md) + [keyword-list.md](../templates/keyword-list.md) |
+| 算法推荐用户权益 | [T-15 算法推荐用户权益保障说明](../templates/documents/15-recommendation-rights.md) |
+| 境外语料/数据出境 | [T-10 境外语料与数据出境说明](../templates/documents/10-data-cross-border.md) |
+| 变更登记 | [change-register.csv](../templates/ledgers/change-register.csv) |
 
 ---
 

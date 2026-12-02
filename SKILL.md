@@ -1,6 +1,6 @@
 ---
 name: anxiaobei
-version: 2.0.0
+version: 2.1.0
 description: "An Xiaobei (案小备) is a China AI-compliance filing desk. It diagnoses whether a product needs CAC algorithm filing, generative-AI service filing or registration, anthropomorphic-interaction assessment, AI content labeling, ICP/App filing, MLPS or dual-new assessment; builds evidence-backed material packs; drafts security-assessment reports; reviews uploaded documents; guides the 2026 beian.cac.gov.cn workflow and local CAC submission; and manages post-filing changes, annual review and cancellation. Triggered by: 算法备案, 大模型备案, 大模型登记, 生成式AI备案, 深度合成备案, 拟人化互动, AI标识, 安全评估报告, 算法合规, 备案驳回, beian.cac"
 description_zh: "案小备（An Xiaobei）：中国 AI 合规申报台。判断是否需要算法备案、生成式人工智能服务备案/登记、拟人化互动安全评估、AI 内容标识、ICP/App 备案、等保或双新评估；生成证据可核验的材料包；起草安全评估报告；审查上传材料；指导 2026 年备案系统与属地网信办递交；管理备案后变更、年度核验与注销。触发词：算法备案、大模型备案、大模型登记、生成式AI备案、深度合成备案、拟人化互动、AI标识、安全评估报告、算法合规、备案驳回"
 user-invocable: true
@@ -424,7 +424,7 @@ python3 scripts/validate_pack.py --evidence 你的台账.csv --packet ./提交�
 |---|---|
 | 法规、标准、罚则、官方来源 | [laws-and-standards.md](references/laws/laws-and-standards.md)、[official-sources.csv](references/laws/official-sources.csv) |
 | 官方名称与术语 | [official-names.md](references/laws/official-names.md) |
-| 属地联系方式 | [local-authorities.md](references/laws/local-authorities.md) |
+| 属地联系方式 | [local-authorities.md](references/laws/local-authorities.md)、[local-authorities.csv](references/laws/local-authorities.csv) |
 | 判型 | [decision-tree.md](references/diagnosis/decision-tree.md) |
 | 常见产品场景 | [scenarios.md](references/diagnosis/scenarios.md) |
 | 服务分型与差异 | [service-lines.md](references/diagnosis/service-lines.md) |
@@ -433,6 +433,8 @@ python3 scripts/validate_pack.py --evidence 你的台账.csv --packet ./提交�
 | 算法备案三件套 | [algorithm-filing-materials.md](references/materials/algorithm-filing-materials.md) |
 | 登记材料与差异 | [llm-registration-materials.md](references/materials/llm-registration-materials.md) |
 | 申报文书模板 | [filing-document-templates.md](references/materials/filing-document-templates.md) |
+| 模板与台账总索引 | [templates/README.md](references/templates/README.md) |
+| 语料/投诉/事件/标识/变更台账 | [references/templates/ledgers/](references/templates/ledgers/) |
 | 证据台账 | [evidence-register.md](references/materials/evidence-register.md) |
 | 提交包 | [submission-packet.md](references/materials/submission-packet.md) |
 | 安全评估报告框架 | [security-assessment-framework.md](references/reports/security-assessment-framework.md) |
@@ -443,6 +445,7 @@ python3 scripts/validate_pack.py --evidence 你的台账.csv --packet ./提交�
 | 官方答疑 | [official-faq.md](references/workflow/official-faq.md) |
 | 驳回原因 | [common-rejection-reasons.md](references/workflow/common-rejection-reasons.md) |
 | 备案后合规 | [post-filing-compliance.md](references/workflow/post-filing-compliance.md) |
+| 全流程走查 | [end-to-end-walkthrough.md](references/workflow/end-to-end-walkthrough.md) |
 | 表单字段 | [filing-form-fields.md](references/templates/filing-form-fields.md) |
 | 拟公示 | [public-disclosure.md](references/templates/public-disclosure.md) |
 | 关键词库 | [keyword-list.md](references/templates/keyword-list.md)、[risk-taxonomy.csv](references/templates/risk-taxonomy.csv) |
@@ -459,10 +462,13 @@ python3 scripts/validate_pack.py --evidence 你的台账.csv --packet ./提交�
 
 - 用户说“要办什么/怎么判” → 读 decision-tree、scenarios、service-lines、official-names。
 - 用户说“材料/清单/缺什么” → 读 material-checklist、evidence-register、consistency-matrix、对应专项材料文档。
+- 用户说“给我模板/台账” → 读 templates/README，按材料类型选 T-01—T-15 和 ledgers/。
+- 用户说“个人信息/内容审核/推荐关闭” → 读 T-13 PIPIA、T-14 内容审核制度、T-15 推荐权益说明。
 - 用户说“要多久/怎么排期/预算” → 读 timeline-and-effort，先区分内部准备、官方办理、上线时间。
 - 用户说“报告怎么写” → 读 security-assessment-framework、filing-document-templates。
 - 用户说“帮我看看这份材料” → 按第七步审查，读 common-rejection-reasons 对照。
 - 用户说“系统怎么填/属地怎么交” → 读 filing-workflow、local-authorities、official-faq。
+- 用户说“从零走一遍/怎么自检” → 读 end-to-end-walkthrough，按 13 个阶段核对输入、输出和过关标准。
 - 用户说“被驳回” → 读 common-rejection-reasons，逐条整改。
 - 用户说“备案后/变更/年度核验” → 读 post-filing-compliance、compliance-calendar。
 - 用户说“AI 标识/元数据” → 读 ai-labeling-rules。

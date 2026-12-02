@@ -1,0 +1,2 @@
+incident_id,detected_at,source,type,severity,affected_scope,response,reported_to,closed_at,owner,status,notes
+INC-001,2026-12-01 09:30,内容审核告警,内容安全,黄,单条输出,已下线并修复规则,内容安全负责人,2026-12-01 12:00,安全组,已关闭,示例行；使用时删除

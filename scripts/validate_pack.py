@@ -30,6 +30,10 @@ EVIDENCE_CSV = ROOT / "references/templates/evidence-index.csv"
 SOURCES_CSV = ROOT / "references/laws/official-sources.csv"
 CALENDAR_CSV = ROOT / "references/templates/compliance-calendar.csv"
 REGISTER_CSV = ROOT / "references/templates/risk-register.csv"
+TEMPLATE_DOCS = ROOT / "references/templates/documents"
+TEMPLATE_LEDGERS = ROOT / "references/templates/ledgers"
+TEMPLATE_INDEX = ROOT / "references/templates/README.md"
+LOCAL_CSV = ROOT / "references/laws/local-authorities.csv"
 
 RISK_HEADERS = [
     "risk_code", "section", "section_name", "risk_name",
@@ -52,6 +56,36 @@ EVIDENCE_HEADERS = [
 SOURCE_HEADERS = ["id", "title", "issuer", "type", "published", "effective", "url", "verified_on", "notes"]
 CALENDAR_HEADERS = ["id", "obligation", "legal_basis", "frequency", "trigger", "owner", "evidence", "next_due", "status", "notes"]
 REGISTER_HEADERS = ["risk_id", "risk_area", "description", "trigger", "likelihood", "impact", "level", "control", "evidence_id", "owner", "residual", "status", "review_date"]
+LOCAL_HEADERS = ["province", "official_site", "cac_local_page", "report_center", "phone", "notes"]
+LOCAL_PROVINCES = {
+    "北京", "天津", "河北", "山西", "内蒙古", "辽宁", "吉林", "黑龙江",
+    "上海", "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南",
+    "湖北", "湖南", "广东", "广西", "海南", "重庆", "四川", "贵州",
+    "云南", "西藏", "陕西", "甘肃", "青海", "宁夏", "新疆", "兵团",
+}
+LEDGER_HEADERS = {
+    "corpus-ledger.csv": [
+        "corpus_id", "source_type", "source_name", "provider", "license", "territory",
+        "modality", "language", "volume", "personal_info", "authorization_file",
+        "collected_at", "risk_check", "owner", "notes",
+    ],
+    "complaint-ledger.csv": [
+        "complaint_id", "received_at", "channel", "user_type", "category", "description",
+        "severity", "handling", "response_at", "closed_at", "owner", "status", "notes",
+    ],
+    "incident-ledger.csv": [
+        "incident_id", "detected_at", "source", "type", "severity", "affected_scope",
+        "response", "reported_to", "closed_at", "owner", "status", "notes",
+    ],
+    "label-inventory.csv": [
+        "label_id", "modality", "channel", "explicit_label", "implicit_label",
+        "export_check", "screenshot", "version", "owner", "status", "notes",
+    ],
+    "change-register.csv": [
+        "change_id", "change_date", "change_type", "description", "impact_assessment",
+        "filing_required", "submitted_at", "approval_status", "owner", "notes",
+    ],
+}
 
 TRACKS = {"COMMON", "ALGO", "GENAI-FILING", "GENAI-REG", "LABEL", "PERSONA", "POST"}
 REQUIRED_VALUES = {"必交", "条件", "建议"}
@@ -251,7 +285,14 @@ def validate_evidence(path: Path, packet: Path | None) -> None:
 def validate_sources() -> None:
     rows = read_csv(SOURCES_CSV, SOURCE_HEADERS, "official-sources.csv")
     seen: set[tuple[str, str]] = set()
+    ids: set[str] = set()
     for i, row in enumerate(rows, start=2):
+        sid = (row.get("id") or "").strip()
+        if not sid:
+            err(f"official-sources.csv 第 {i} 行：id 为空")
+        elif sid in ids:
+            err(f"official-sources.csv：id 重复 {sid}")
+        ids.add(sid)
         url = (row.get("url") or "").strip()
         if not url:
             err(f"official-sources.csv 第 {i} 行：url 为空")
@@ -266,10 +307,72 @@ def validate_sources() -> None:
     print(f"  · official-sources.csv: {len(rows)} 条来源")
 
 
+def validate_local_authorities() -> None:
+    rows = read_csv(LOCAL_CSV, LOCAL_HEADERS, "local-authorities.csv")
+    seen = set()
+    for i, row in enumerate(rows, start=2):
+        prov = (row.get("province") or "").strip()
+        if not prov:
+            err(f"local-authorities.csv 第 {i} 行：province 为空")
+            continue
+        if prov in seen:
+            err(f"local-authorities.csv：province 重复 {prov}")
+        seen.add(prov)
+        for field in ("cac_local_page", "report_center", "phone"):
+            if not (row.get(field) or "").strip():
+                err(f"local-authorities.csv {prov}：{field} 为空")
+        for field in ("official_site", "cac_local_page", "report_center"):
+            url = (row.get(field) or "").strip()
+            if url and urlparse(url).scheme not in {"http", "https"}:
+                err(f"local-authorities.csv {prov}：{field} 不是 http/https URL")
+    missing = LOCAL_PROVINCES - seen
+    extra = seen - LOCAL_PROVINCES
+    if missing:
+        err(f"local-authorities.csv：缺少 {sorted(missing)}")
+    if extra:
+        err(f"local-authorities.csv：存在未约定地区 {sorted(extra)}")
+    print(f"  · local-authorities.csv: {len(rows)} 个地区")
+
+
 def validate_calendar() -> None:
     read_csv(CALENDAR_CSV, CALENDAR_HEADERS, "compliance-calendar.csv")
     read_csv(REGISTER_CSV, REGISTER_HEADERS, "risk-register.csv")
     print("  · compliance-calendar.csv / risk-register.csv: schema 已检查")
+
+
+def validate_templates() -> None:
+    """检查文书模板的结构与台账表头，并确认总索引收录了全部模板。"""
+    docs = sorted(TEMPLATE_DOCS.glob("*.md"))
+    if not docs:
+        err(f"文书模板：目录为空或不存在 {TEMPLATE_DOCS}")
+        return
+    required = ("使用说明", "模板", "填写要点", "常见退回", "自检")
+    for path in docs:
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if not text.startswith("# 模板："):
+            err(f"{path.name}：首行不是“# 模板：...”")
+        for label in required:
+            if label not in text:
+                err(f"{path.name}：缺少“{label}”部分")
+        if "- [ ]" not in text:
+            err(f"{path.name}：自检部分没有“- [ ]”清单")
+        if "```text" not in text:
+            err(f"{path.name}：没有 ```text 模板正文块")
+        if text.count("```") % 2:
+            err(f"{path.name}：代码围栏数量为奇数，检查是否未闭合")
+    for name, headers in LEDGER_HEADERS.items():
+        read_csv(TEMPLATE_LEDGERS / name, headers, name)
+    if not TEMPLATE_INDEX.exists():
+        err(f"模板索引不存在：{TEMPLATE_INDEX}")
+    else:
+        index = TEMPLATE_INDEX.read_text(encoding="utf-8", errors="ignore")
+        for path in docs:
+            if path.name not in index:
+                err(f"模板索引未收录：{path.name}")
+        for name in LEDGER_HEADERS:
+            if name not in index:
+                err(f"模板索引未收录台账：{name}")
+    print(f"  · 文书模板：{len(docs)} 份 + {len(LEDGER_HEADERS)} 个台账")
 
 
 def validate_links() -> None:
@@ -298,7 +401,7 @@ def scan_placeholders() -> None:
         if "examples" in md.parts:
             continue
         for lineno, line in enumerate(md.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
-            if any(token in line for token in ("占位", "检查", "搜索")):
+            if any(token in line for token in ("占位", "检查", "搜索", "不要", "不得", "禁止", "未替换", "没有")):
                 continue
             for token in ("[TODO]", "[XXX]", "待补充："):
                 if token in line:
@@ -324,7 +427,9 @@ def main() -> int:
     by_code = validate_risks()
     validate_evidence(args.evidence, args.packet)
     validate_sources()
+    validate_local_authorities()
     validate_calendar()
+    validate_templates()
 
     test_sets = [Path(p) for p in args.test_set]
     if not test_sets and TEST_CSV.exists():

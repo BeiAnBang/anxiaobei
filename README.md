@@ -187,11 +187,14 @@ anxiaobei/
 │   ├── diagnosis/                # 判型决策树、常见场景、服务分型
 │   ├── materials/                # 材料清单、算法/登记材料、文书模板、证据台账、一致性矩阵、提交包
 │   ├── reports/                  # 安全评估报告框架
-│   ├── workflow/                 # 系统填报、排期投入、官方答疑、驳回、备案后
+│   ├── workflow/                 # 系统填报、排期投入、官方答疑、驳回、备案后、全流程走查
 │   └── templates/                # 表单字段、公示、关键词、题库、风险表、日历、计划
+│       ├── documents/            # 15 份可填写文书模板
+│       └── ledgers/              # 语料、投诉、事件、标识、变更台账
 ├── scripts/
-│   ├── validate_pack.py          # 校验 31 类覆盖、数量、证据台账、链接
-│   └── build_packet.py           # 按证据台账组装提交包 + manifest
+│   ├── validate_pack.py          # 校验 31 类覆盖、数量、证据台账、模板、链接
+│   ├── build_packet.py           # 按证据台账组装提交包 + manifest
+│   └── selfcheck.sh              # 一键跑完结构、台账、链接、语法检查
 ├── examples/
 │   └── fictional-ai-news/        # 完整虚构样例：判型、计划、台账、题库、报告、清单
 └── assets/                       # logo
@@ -202,13 +205,15 @@ anxiaobei/
 | 文档 | 用途 |
 |---|---|
 | [法规与标准](references/laws/laws-and-standards.md) | 法律层级、条款、国标量化要求、罚则、引用规则 |
-| [官方来源](references/laws/official-sources.csv) | 26 条已核验的官方链接、发布日期、施行日期 |
-| [属地联系方式](references/laws/local-authorities.md) | 31 个省（区、市）及兵团网信部门、咨询电话、沟通脚本 |
+| [官方来源](references/laws/official-sources.csv) | 28 条已核验的官方链接、发布日期、施行日期 |
+| [属地联系方式](references/laws/local-authorities.md) | 31 个省（区、市）及兵团网信部门官网、地方网信页、举报中心、咨询电话；结构化数据见 [local-authorities.csv](references/laws/local-authorities.csv) |
 | [判型决策树](references/diagnosis/decision-tree.md) | 从“要不要办”到“办哪几项” |
 | [常见产品场景](references/diagnosis/scenarios.md) | 聊天助手、API 套壳、AI 搜索、陪伴、数字人、绘画、出海等 15 类场景 |
 | [材料清单](references/materials/material-checklist.md) | 按路径分组的证据要求与验收标准 |
 | [一致性矩阵](references/materials/consistency-matrix.md) | 主体、产品、模型、数量、标识的跨文件核对 |
 | [申报文书模板](references/materials/filing-document-templates.md) | 算法自评估、生成式报告、登记说明、拟人化评估、标注规则、承诺书 |
+| [模板与台账总索引](references/templates/README.md) | 15 份可填写文书模板 + 5 个台账，按材料类型导航 |
+| [全流程走查](references/workflow/end-to-end-walkthrough.md) | 从判型到备案后的 13 个阶段：输入、动作、输出、过关标准 |
 | [安全评估报告框架](references/reports/security-assessment-framework.md) | 按 GB/T 45654 第 4/5/6 章展开 |
 | [系统填报](references/workflow/filing-workflow.md) | 2026 年系统 + 属地递交 |
 | [排期与投入](references/workflow/timeline-and-effort.md) | 内部准备、官方办理、上线时间与成本构成 |
@@ -238,6 +243,9 @@ python3 scripts/validate_pack.py --evidence 你的台账.csv --packet ./提交�
 
 # 校验 Markdown 本地链接
 python3 scripts/validate_pack.py --links
+
+# 一次跑完结构、模板、台账、链接、示例证据与脚本语法
+bash scripts/selfcheck.sh
 ```
 
 ### 组装提交包

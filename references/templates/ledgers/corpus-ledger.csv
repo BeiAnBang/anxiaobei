@@ -1,0 +1,2 @@
+corpus_id,source_type,source_name,provider,license,territory,modality,language,volume,personal_info,authorization_file,collected_at,risk_check,owner,notes
+CORP-001,open-source,示例公开语料集,示例基金会,CC-BY-4.0,境内,text,zh,120GB,否,AUTH-001,2026-11-01,抽样合格；未发现违法不良信息,数据组,示例行；使用时删除

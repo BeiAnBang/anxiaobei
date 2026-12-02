@@ -1,0 +1,2 @@
+change_id,change_date,change_type,description,impact_assessment,filing_required,submitted_at,approval_status,owner,notes
+CHG-001,2026-12-01,模型升级,示例：模型小版本升级,输出风格微调；未改变服务范围,待评估,2026-12-02,准备中,算法组,示例行；使用时删除
