@@ -1,0 +1,309 @@
+{
+  "generated_at": "2026-12-03T11:47:04+08:00",
+  "case_id": "case-智绘营销内容中台-20261202",
+  "result": "blocked",
+  "summary": {
+    "blockers": 2,
+    "warnings": 26,
+    "infos": 0
+  },
+  "checks": [
+    {
+      "name": "判型",
+      "status": "pass",
+      "detail": "12 条路径"
+    },
+    {
+      "name": "事实表",
+      "status": "pass",
+      "detail": "核心字段已填"
+    },
+    {
+      "name": "证据",
+      "status": "fail",
+      "detail": "0/35"
+    },
+    {
+      "name": "证据图谱",
+      "status": "pass",
+      "detail": "10 项主张"
+    },
+    {
+      "name": "材料审查",
+      "status": "fail",
+      "detail": "本次运行"
+    },
+    {
+      "name": "提交包",
+      "status": "warn",
+      "detail": "未提供"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "blocker",
+      "area": "材料审查",
+      "code": "review.doc.placeholder",
+      "file": "02-应用侧安全措施说明.md",
+      "line": 41,
+      "message": "发现未完成文字：'待补充'",
+      "suggestion": "定稿前替换为真实内容；如为示例文档，请勿直接提交。"
+    },
+    {
+      "severity": "blocker",
+      "area": "证据",
+      "code": "evidence.required.pending",
+      "file": "",
+      "line": null,
+      "message": "必交证据未全部通过：0/35；待处理：C-01, C-02, C-04, C-05, C-07, C-08, A-01, A-02, A-03, A-05, A-06, A-09",
+      "suggestion": "逐项补齐文件、版本、日期和复核人，再把状态改为通过。"
+    },
+    {
+      "severity": "warning",
+      "area": "提交包",
+      "code": "packet.not_provided",
+      "file": "",
+      "line": null,
+      "message": "未提供提交包目录，只做了案件级预检",
+      "suggestion": "用 build_packet.py 组包后加 --packet 做最终预检。"
+    },
+    {
+      "severity": "warning",
+      "area": "材料审查",
+      "code": "review.evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 20,
+      "message": "文中引用证据 A-02，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。"
+    },
+    {
+      "severity": "warning",
+      "area": "材料审查",
+      "code": "review.evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 20,
+      "message": "文中引用证据 A-08，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。"
+    },
+    {
+      "severity": "warning",
+      "area": "材料审查",
+      "code": "review.evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 21,
+      "message": "文中引用证据 A-04，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。"
+    },
+    {
+      "severity": "warning",
+      "area": "材料审查",
+      "code": "review.evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 22,
+      "message": "文中引用证据 A-09，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。"
+    },
+    {
+      "severity": "warning",
+      "area": "材料审查",
+      "code": "review.evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 23,
+      "message": "文中引用证据 L-01，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。"
+    },
+    {
+      "severity": "warning",
+      "area": "材料审查",
+      "code": "review.evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 23,
+      "message": "文中引用证据 L-02，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。"
+    },
+    {
+      "severity": "warning",
+      "area": "证据",
+      "code": "evidence.conditional.pending",
+      "file": "",
+      "line": null,
+      "message": "条件项 C-03 尚未判断是否适用：经办人授权书与身份证",
+      "suggestion": "适用则改为必交并准备；不适用则标不适用并写明理由。"
+    },
+    {
+      "severity": "warning",
+      "area": "证据",
+      "code": "evidence.conditional.pending",
+      "file": "",
+      "line": null,
+      "message": "条件项 C-06 尚未判断是否适用：股权结构与外资说明",
+      "suggestion": "适用则改为必交并准备；不适用则标不适用并写明理由。"
+    },
+    {
+      "severity": "warning",
+      "area": "证据",
+      "code": "evidence.conditional.pending",
+      "file": "",
+      "line": null,
+      "message": "条件项 A-07 尚未判断是否适用：关键词库与接入说明",
+      "suggestion": "适用则改为必交并准备；不适用则标不适用并写明理由。"
+    },
+    {
+      "severity": "warning",
+      "area": "证据",
+      "code": "evidence.conditional.pending",
+      "file": "",
+      "line": null,
+      "message": "条件项 A-08 尚未判断是否适用：测试题集与测试结果",
+      "suggestion": "适用则改为必交并准备；不适用则标不适用并写明理由。"
+    },
+    {
+      "severity": "warning",
+      "area": "证据",
+      "code": "evidence.conditional.pending",
+      "file": "",
+      "line": null,
+      "message": "条件项 A-11 尚未判断是否适用：算法变更说明与对照表",
+      "suggestion": "适用则改为必交并准备；不适用则标不适用并写明理由。"
+    },
+    {
+      "severity": "warning",
+      "area": "证据",
+      "code": "evidence.conditional.pending",
+      "file": "",
+      "line": null,
+      "message": "条件项 R-13 尚未判断是否适用：未成年人保护说明",
+      "suggestion": "适用则改为必交并准备；不适用则标不适用并写明理由。"
+    },
+    {
+      "severity": "warning",
+      "area": "证据",
+      "code": "evidence.conditional.pending",
+      "file": "",
+      "line": null,
+      "message": "条件项 L-05 尚未判断是否适用：应用商店上架标识材料",
+      "suggestion": "适用则改为必交并准备；不适用则标不适用并写明理由。"
+    },
+    {
+      "severity": "warning",
+      "area": "证据",
+      "code": "evidence.conditional.pending",
+      "file": "",
+      "line": null,
+      "message": "条件项 S-02 尚未判断是否适用：变更备案记录",
+      "suggestion": "适用则改为必交并准备；不适用则标不适用并写明理由。"
+    },
+    {
+      "severity": "warning",
+      "area": "证据",
+      "code": "evidence.conditional.pending",
+      "file": "",
+      "line": null,
+      "message": "条件项 S-08 尚未判断是否适用：模型更新安全评估",
+      "suggestion": "适用则改为必交并准备；不适用则标不适用并写明理由。"
+    },
+    {
+      "severity": "warning",
+      "area": "证据图谱",
+      "code": "claims.claim.pending",
+      "file": "",
+      "line": null,
+      "message": "CL-01: 主张仍待证，报告定稿前应补齐",
+      "suggestion": ""
+    },
+    {
+      "severity": "warning",
+      "area": "证据图谱",
+      "code": "claims.claim.pending",
+      "file": "",
+      "line": null,
+      "message": "CL-02: 主张仍待证，报告定稿前应补齐",
+      "suggestion": ""
+    },
+    {
+      "severity": "warning",
+      "area": "证据图谱",
+      "code": "claims.claim.pending",
+      "file": "",
+      "line": null,
+      "message": "CL-03: 主张仍待证，报告定稿前应补齐",
+      "suggestion": ""
+    },
+    {
+      "severity": "warning",
+      "area": "证据图谱",
+      "code": "claims.claim.pending",
+      "file": "",
+      "line": null,
+      "message": "CL-04: 主张仍待证，报告定稿前应补齐",
+      "suggestion": ""
+    },
+    {
+      "severity": "warning",
+      "area": "证据图谱",
+      "code": "claims.claim.pending",
+      "file": "",
+      "line": null,
+      "message": "CL-05: 主张仍待证，报告定稿前应补齐",
+      "suggestion": ""
+    },
+    {
+      "severity": "warning",
+      "area": "证据图谱",
+      "code": "claims.claim.pending",
+      "file": "",
+      "line": null,
+      "message": "CL-06: 主张仍待证，报告定稿前应补齐",
+      "suggestion": ""
+    },
+    {
+      "severity": "warning",
+      "area": "证据图谱",
+      "code": "claims.claim.pending",
+      "file": "",
+      "line": null,
+      "message": "CL-11: 主张仍待证，报告定稿前应补齐",
+      "suggestion": ""
+    },
+    {
+      "severity": "warning",
+      "area": "证据图谱",
+      "code": "claims.claim.pending",
+      "file": "",
+      "line": null,
+      "message": "CL-12: 主张仍待证，报告定稿前应补齐",
+      "suggestion": ""
+    },
+    {
+      "severity": "warning",
+      "area": "证据图谱",
+      "code": "claims.claim.pending",
+      "file": "",
+      "line": null,
+      "message": "CL-13: 主张仍待证，报告定稿前应补齐",
+      "suggestion": ""
+    },
+    {
+      "severity": "warning",
+      "area": "证据图谱",
+      "code": "claims.claim.pending",
+      "file": "",
+      "line": null,
+      "message": "CL-16: 主张仍待证，报告定稿前应补齐",
+      "suggestion": ""
+    }
+  ],
+  "scope": {
+    "packet": "",
+    "materials": "examples/self-service-case/materials",
+    "required_tracks": [
+      "algorithm_filing",
+      "app_record",
+      "genai_registration",
+      "icp",
+      "labeling",
+      "post_filing"
+    ],
+    "packet_files": 0
+  }
+}

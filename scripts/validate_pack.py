@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RISK_CSV = ROOT / "references/templates/risk-taxonomy.csv"
 TEST_CSV = ROOT / "references/templates/test-set.csv"
 EVIDENCE_CSV = ROOT / "references/templates/evidence-index.csv"
+CLAIMS_CSV = ROOT / "references/templates/claims-template.csv"
 SOURCES_CSV = ROOT / "references/laws/official-sources.csv"
 CALENDAR_CSV = ROOT / "references/templates/compliance-calendar.csv"
 REGISTER_CSV = ROOT / "references/templates/risk-register.csv"
@@ -53,6 +54,12 @@ EVIDENCE_HEADERS = [
     "evidence_id", "track", "material", "required", "owner", "file_name",
     "version", "date", "status", "reviewer", "notes",
 ]
+CLAIM_HEADERS = [
+    "claim_id", "track", "section", "claim", "claim_type", "evidence_ids",
+    "status", "owner", "notes",
+]
+CLAIM_TYPES = {"事实", "依据", "措施", "测试", "结果"}
+CLAIM_STATUS = {"待证", "已证", "不适用"}
 SOURCE_HEADERS = ["id", "title", "issuer", "type", "published", "effective", "url", "verified_on", "notes"]
 CALENDAR_HEADERS = ["id", "obligation", "legal_basis", "frequency", "trigger", "owner", "evidence", "next_due", "status", "notes"]
 REGISTER_HEADERS = ["risk_id", "risk_area", "description", "trigger", "likelihood", "impact", "level", "control", "evidence_id", "owner", "residual", "status", "review_date"]
@@ -282,6 +289,38 @@ def validate_evidence(path: Path, packet: Path | None) -> None:
     print(f"  · {path.name}: {len(rows)} 项证据")
 
 
+def validate_claims() -> None:
+    rows = read_csv(CLAIMS_CSV, CLAIM_HEADERS, "claims-template.csv")
+    evidence_rows = read_csv(EVIDENCE_CSV, EVIDENCE_HEADERS, "evidence-index.csv")
+    evidence = {(r.get("evidence_id") or "").strip(): r for r in evidence_rows}
+    ids: set[str] = set()
+    for i, row in enumerate(rows, start=2):
+        cid = (row.get("claim_id") or "").strip()
+        if not cid:
+            err(f"claims-template.csv 第 {i} 行：claim_id 为空")
+        elif cid in ids:
+            err(f"claims-template.csv：claim_id 重复 {cid}")
+        ids.add(cid)
+        if not (row.get("claim") or "").strip():
+            err(f"claims-template.csv {cid}：claim 为空")
+        track = (row.get("track") or "").strip()
+        if track not in TRACKS:
+            err(f"claims-template.csv {cid}：track 未约定 {track!r}")
+        ctype = (row.get("claim_type") or "").strip()
+        if ctype not in CLAIM_TYPES:
+            err(f"claims-template.csv {cid}：claim_type 未约定 {ctype!r}")
+        status = (row.get("status") or "").strip()
+        if status not in CLAIM_STATUS:
+            err(f"claims-template.csv {cid}：status 未约定 {status!r}")
+        raw_ids = [x for x in re.split(r"[,，;；\s]+", row.get("evidence_ids") or "") if x]
+        if not raw_ids:
+            warn(f"claims-template.csv {cid}：没有关联证据")
+        for eid in raw_ids:
+            if eid not in evidence:
+                err(f"claims-template.csv {cid}：关联证据不存在 {eid}")
+    print(f"  · claims-template.csv: {len(rows)} 项主张")
+
+
 def validate_sources() -> None:
     rows = read_csv(SOURCES_CSV, SOURCE_HEADERS, "official-sources.csv")
     seen: set[tuple[str, str]] = set()
@@ -426,6 +465,7 @@ def main() -> int:
     print("=" * 40)
     by_code = validate_risks()
     validate_evidence(args.evidence, args.packet)
+    validate_claims()
     validate_sources()
     validate_local_authorities()
     validate_calendar()

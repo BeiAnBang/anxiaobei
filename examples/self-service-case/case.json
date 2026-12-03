@@ -1,0 +1,765 @@
+{
+  "schema_version": "1.0",
+  "case_id": "case-智绘营销内容中台-20261202",
+  "created_at": "2026-12-02T15:54:54+08:00",
+  "updated_at": "2026-12-03T11:47:04+08:00",
+  "status": "preparing",
+  "project": {
+    "name": "智绘营销内容中台",
+    "company": "杭州云笺科技有限公司",
+    "owner": "",
+    "safety_officer": "周宁",
+    "region": "浙江",
+    "target_submission": "",
+    "target_launch": "",
+    "notes": ""
+  },
+  "company": {
+    "name": "杭州云笺科技有限公司",
+    "credit_code": "91330106MA2H8XYZ4K",
+    "legal_representative": "林知远",
+    "registered_address": "",
+    "icp_number": "浙ICP备2026001234号",
+    "app_record_number": "浙APP备2026005678号",
+    "contact": ""
+  },
+  "product": {
+    "name": "智绘营销",
+    "description": "",
+    "forms": [
+      "web",
+      "app"
+    ],
+    "urls": [],
+    "domain": "demo-yunjian.example.com",
+    "app_package": "com.yunjian.zhihui",
+    "ai_features": [],
+    "content_modalities": [
+      "text",
+      "image"
+    ],
+    "user_type": "business",
+    "commercial": "yes",
+    "minors": "no"
+  },
+  "model": {
+    "origin": "api",
+    "name": "云枢YS-3",
+    "version": "",
+    "provider": "",
+    "filing_number": "网信备33010000000000001号",
+    "provider_model_filed": "yes",
+    "parameters_changed_by_us": "no"
+  },
+  "intake": {
+    "serves_prc_public": "yes",
+    "public_opinion": "yes",
+    "has_generative_ai": "yes",
+    "persistent_emotional_interaction": "no",
+    "algorithm_types": [
+      "generation",
+      "recommendation"
+    ],
+    "sectors": [
+      "ecommerce"
+    ],
+    "personal_info": "yes",
+    "sensitive_personal_info": "no",
+    "automated_decision": "no",
+    "cross_border": "no",
+    "existing": {
+      "icp": "unknown",
+      "app_record": "unknown",
+      "algorithm_filing": "unknown",
+      "genai_filing": "unknown",
+      "genai_registration": "unknown",
+      "mlps": "unknown",
+      "double_new": "unknown"
+    }
+  },
+  "facts": [
+    {
+      "key": "company_name",
+      "label": "主体全称",
+      "value": "杭州云笺科技有限公司",
+      "type": "text",
+      "labels": [
+        "主体名称",
+        "公司名称",
+        "企业名称",
+        "申报主体"
+      ],
+      "source": "营业执照"
+    },
+    {
+      "key": "credit_code",
+      "label": "统一社会信用代码",
+      "value": "91330106MA2H8XYZ4K",
+      "type": "id",
+      "labels": [
+        "统一社会信用代码",
+        "信用代码"
+      ],
+      "source": "营业执照",
+      "confirmed": true,
+      "updated_at": "2026-12-02T15:54:54+08:00"
+    },
+    {
+      "key": "legal_representative",
+      "label": "法定代表人",
+      "value": "林知远",
+      "type": "text",
+      "labels": [
+        "法定代表人",
+        "法人代表"
+      ],
+      "source": "营业执照",
+      "confirmed": true,
+      "updated_at": "2026-12-02T15:54:54+08:00"
+    },
+    {
+      "key": "product_name",
+      "label": "产品名称",
+      "value": "智绘营销",
+      "type": "text",
+      "labels": [
+        "产品名称",
+        "服务名称",
+        "应用名称",
+        "备案名称"
+      ],
+      "source": "应用商店/官网"
+    },
+    {
+      "key": "domain",
+      "label": "域名",
+      "value": "demo-yunjian.example.com",
+      "type": "domain",
+      "labels": [
+        "域名",
+        "服务域名",
+        "网站域名"
+      ],
+      "source": "ICP",
+      "confirmed": true,
+      "updated_at": "2026-12-02T15:54:55+08:00"
+    },
+    {
+      "key": "app_package",
+      "label": "App 包名",
+      "value": "com.yunjian.zhihui",
+      "type": "text",
+      "labels": [
+        "App 包名",
+        "包名",
+        "应用包名"
+      ],
+      "source": "App备案",
+      "confirmed": true,
+      "updated_at": "2026-12-02T15:54:55+08:00"
+    },
+    {
+      "key": "icp_number",
+      "label": "ICP 备案号",
+      "value": "浙ICP备2026001234号",
+      "type": "icp",
+      "labels": [
+        "ICP 备案号",
+        "ICP备案号",
+        "ICP 证号",
+        "ICP证号"
+      ],
+      "source": "ICP",
+      "confirmed": true,
+      "updated_at": "2026-12-02T15:54:55+08:00"
+    },
+    {
+      "key": "app_record_number",
+      "label": "App 备案号",
+      "value": "浙APP备2026005678号",
+      "type": "icp",
+      "labels": [
+        "App 备案号",
+        "APP备案号",
+        "应用备案号"
+      ],
+      "source": "App备案",
+      "confirmed": true,
+      "updated_at": "2026-12-02T15:54:56+08:00"
+    },
+    {
+      "key": "model_name",
+      "label": "模型名称",
+      "value": "云枢YS-3",
+      "type": "text",
+      "labels": [
+        "模型名称",
+        "大模型名称"
+      ],
+      "source": "模型备案证明",
+      "confirmed": true,
+      "updated_at": "2026-12-02T15:54:56+08:00"
+    },
+    {
+      "key": "model_filing_number",
+      "label": "模型备案号",
+      "value": "网信备33010000000000001号",
+      "type": "filing",
+      "labels": [
+        "模型备案号",
+        "算法备案号",
+        "大模型备案号"
+      ],
+      "source": "备案系统",
+      "confirmed": true,
+      "updated_at": "2026-12-02T15:54:56+08:00"
+    },
+    {
+      "key": "safety_officer",
+      "label": "算法安全责任人",
+      "value": "周宁",
+      "type": "text",
+      "labels": [
+        "算法安全责任人",
+        "安全责任人",
+        "合规负责人"
+      ],
+      "source": "任命文件",
+      "confirmed": true,
+      "updated_at": "2026-12-02T15:54:56+08:00"
+    }
+  ],
+  "diagnosis": {
+    "schema_version": "1.0",
+    "generated_at": "2026-12-03T11:42:05+08:00",
+    "input_hash": "4ae4397e2ae557b00187554877188be3d571f90bc993786f4af118ce82db0b02",
+    "input": {
+      "serves_prc_public": "yes",
+      "public_opinion": "yes",
+      "has_generative_ai": "yes",
+      "model_origin": "api",
+      "provider_model_filed": "yes",
+      "parameters_changed_by_us": "no",
+      "persistent_emotional_interaction": "no",
+      "algorithm_types": [
+        "generation",
+        "recommendation"
+      ],
+      "content_modalities": [
+        "image",
+        "text"
+      ],
+      "forms": [
+        "app",
+        "web"
+      ],
+      "user_type": "business",
+      "minors": "no",
+      "sectors": [
+        "ecommerce"
+      ],
+      "commercial": "yes",
+      "personal_info": "yes",
+      "sensitive_personal_info": "no",
+      "automated_decision": "no",
+      "cross_border": "no",
+      "existing": {
+        "icp": "unknown",
+        "app_record": "unknown",
+        "algorithm_filing": "unknown",
+        "genai_filing": "unknown",
+        "genai_registration": "unknown",
+        "mlps": "unknown",
+        "double_new": "unknown"
+      }
+    },
+    "summary": {
+      "required": 6,
+      "blocked": 0,
+      "unknown": 0,
+      "conditional": 2,
+      "not_required": 3,
+      "not_applicable": 1
+    },
+    "tracks": [
+      {
+        "id": "genai_filing",
+        "name": "生成式人工智能服务备案",
+        "short": "生成式 AI 备案",
+        "authority": "属地网信办",
+        "evidence_track": "GENAI-FILING",
+        "decision": "not_applicable",
+        "decision_label": "不适用",
+        "confidence": "high",
+        "confidence_label": "高",
+        "reasons": [
+          "仅调用已备案模型并封装应用/功能，申报对象是应用登记，不需要把基础模型再备案一次。"
+        ],
+        "actions": [],
+        "basis": [
+          {
+            "law": "《生成式人工智能服务管理暂行办法》",
+            "article": "第十七条",
+            "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+            "note": "具有舆论属性或社会动员能力的生成式 AI 服务，应开展安全评估并履行备案/变更/注销手续。",
+            "key": "genai"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      },
+      {
+        "id": "genai_registration",
+        "name": "生成式人工智能服务登记",
+        "short": "生成式 AI 登记",
+        "authority": "属地网信办",
+        "evidence_track": "GENAI-REG",
+        "decision": "required",
+        "decision_label": "需要",
+        "confidence": "high",
+        "confidence_label": "高",
+        "reasons": [
+          "仅调用已备案模型并封装应用/功能，登记对象是应用，不是基础模型。",
+          "服务面向境内公众且具有舆论属性或社会动员能力，触发登记。"
+        ],
+        "actions": [
+          "准备上线登记表、模型备案证明、授权协议、应用侧安全措施说明和测试记录。",
+          "核对模型备案主体、授权期限、应用名称、域名/包名在全部材料中一致。"
+        ],
+        "basis": [
+          {
+            "law": "《生成式人工智能服务管理暂行办法》",
+            "article": "第十七条",
+            "url": "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm",
+            "note": "具有舆论属性或社会动员能力的生成式 AI 服务，应开展安全评估并履行备案/变更/注销手续。",
+            "key": "genai"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      },
+      {
+        "id": "algorithm_filing",
+        "name": "互联网信息服务算法备案",
+        "short": "算法备案",
+        "authority": "国家/属地网信办",
+        "evidence_track": "ALGO",
+        "decision": "required",
+        "decision_label": "需要",
+        "confidence": "high",
+        "confidence_label": "高",
+        "reasons": [
+          "生成能力来自已备案模型，但应用自身还使用推荐、排序、检索、调度或深度合成算法，且具有舆论属性。"
+        ],
+        "actions": [
+          "把应用侧算法与模型提供方算法分开描述，不把模型备案号当作应用算法备案号。"
+        ],
+        "basis": [
+          {
+            "law": "《互联网信息服务算法推荐管理规定》",
+            "article": "第二十四条",
+            "url": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+            "note": "具有舆论属性或社会动员能力的算法推荐服务提供者，应办理备案及变更、注销手续。",
+            "key": "algorithm"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      },
+      {
+        "id": "persona_assessment",
+        "name": "人工智能拟人化互动服务安全评估",
+        "short": "拟人化互动评估",
+        "authority": "省级网信办",
+        "evidence_track": "PERSONA",
+        "decision": "not_required",
+        "decision_label": "不需要",
+        "confidence": "medium",
+        "confidence_label": "中",
+        "reasons": [
+          "当前判断不构成持续性情感互动；智能客服、知识问答、工作助手等通常不适用。"
+        ],
+        "actions": [],
+        "basis": [
+          {
+            "law": "《人工智能拟人化互动服务管理暂行办法》",
+            "article": "第二十二条、第二十六条",
+            "url": "https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm",
+            "note": "特定情形应开展安全评估并向省级网信部门提交报告；并按算法推荐规定办理算法备案与年度核验。",
+            "key": "persona"
+          },
+          {
+            "law": "《互联网信息服务算法推荐管理规定》",
+            "article": "第二十四条",
+            "url": "https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm",
+            "note": "具有舆论属性或社会动员能力的算法推荐服务提供者，应办理备案及变更、注销手续。",
+            "key": "algorithm"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      },
+      {
+        "id": "labeling",
+        "name": "人工智能生成合成内容标识",
+        "short": "AI 内容标识",
+        "authority": "自查 + 应用商店/传播平台核验",
+        "evidence_track": "LABEL",
+        "decision": "required",
+        "decision_label": "需要",
+        "confidence": "high",
+        "confidence_label": "高",
+        "reasons": [
+          "生成合成内容标识是普遍义务，不以是否完成备案为前提。",
+          "显式标识和隐式标识都要做；下载、复制、导出、分享链路不得丢失。"
+        ],
+        "actions": [
+          "按内容模态列出页面、分享卡片、下载、复制、导出、API 返回的标识样例。",
+          "检查文件元数据字段和转码后的保留情况，留存截图与抽检记录。"
+        ],
+        "basis": [
+          {
+            "law": "《人工智能生成合成内容标识办法》",
+            "article": "第四条至第七条",
+            "url": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+            "note": "生成合成内容应同时落实显式标识和隐式标识；导出、复制、下载等场景不得丢失标识。",
+            "key": "labeling"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      },
+      {
+        "id": "icp",
+        "name": "ICP 备案",
+        "short": "ICP 备案",
+        "authority": "省通信管理局",
+        "evidence_track": "COMMON",
+        "decision": "required",
+        "decision_label": "需要",
+        "confidence": "high",
+        "confidence_label": "高",
+        "reasons": [
+          "通过网站向用户提供服务，应办理 ICP 备案。"
+        ],
+        "actions": [
+          "核对 ICP 备案主体、域名与申报主体一致。",
+          "如构成经营性互联网信息服务，评估办理经营性 ICP 许可证。"
+        ],
+        "basis": [
+          {
+            "law": "《互联网信息服务管理办法》",
+            "article": "第四条、第七条",
+            "url": "https://www.gov.cn/gongbao/content/2000/content_60531.htm",
+            "note": "经营性互联网信息服务实行许可制度；非经营性互联网信息服务实行备案制度。",
+            "key": "icp"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      },
+      {
+        "id": "app_record",
+        "name": "App 备案",
+        "short": "App 备案",
+        "authority": "工业和信息化部",
+        "evidence_track": "COMMON",
+        "decision": "required",
+        "decision_label": "需要",
+        "confidence": "high",
+        "confidence_label": "高",
+        "reasons": [
+          "以 App/小程序形态提供服务，应履行 App 备案。"
+        ],
+        "actions": [
+          "核对 App 名称、包名、主体与备案信息一致。"
+        ],
+        "basis": [
+          {
+            "law": "《移动互联网应用程序信息服务管理规定》及 App 备案要求",
+            "article": "备案相关条款",
+            "url": "https://beian.miit.gov.cn/",
+            "note": "App 主办者应依法履行备案手续；具体字段以工信部备案系统为准。",
+            "key": "app_record"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      },
+      {
+        "id": "mlps",
+        "name": "网络安全等级保护",
+        "short": "等保",
+        "authority": "公安机关",
+        "evidence_track": "COMMON",
+        "decision": "conditional",
+        "decision_label": "视情况",
+        "confidence": "low",
+        "confidence_label": "低",
+        "reasons": [
+          "等保定级取决于系统规模、业务重要性、数据敏感度和主管部门意见，不能由本工具直接定级。",
+          "面向公众提供 AI 服务通常应按《网络安全法》评估等保义务。"
+        ],
+        "actions": [
+          "按定级指南形成定级建议，咨询公安网安部门或测评机构。"
+        ],
+        "basis": [
+          {
+            "law": "《中华人民共和国网络安全法》",
+            "article": "第二十一条",
+            "url": "http://www.npc.gov.cn/npc/c2/c30834/202510/t20251028_449048.html",
+            "note": "网络运营者应按网络安全等级保护制度要求履行安全保护义务；定级以公安机关及测评机构意见为准。",
+            "key": "mlps"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      },
+      {
+        "id": "pipia",
+        "name": "个人信息保护影响评估",
+        "short": "PIPIA",
+        "authority": "企业内部",
+        "evidence_track": "COMMON",
+        "decision": "not_required",
+        "decision_label": "不需要",
+        "confidence": "medium",
+        "confidence_label": "中",
+        "reasons": [
+          "当前未发现 PIPIA 的法定触发情形；个人信息处理情况变化后重新评估。"
+        ],
+        "actions": [],
+        "basis": [
+          {
+            "law": "《中华人民共和国个人信息保护法》",
+            "article": "第五十五条、第五十六条",
+            "url": "http://www.npc.gov.cn/npc/c30834/202108/a8c4e3672c74491a80b53a172bb753fe.shtml",
+            "note": "处理敏感个人信息、利用个人信息进行自动化决策、委托处理、共享、出境等情形，应事前开展个人信息保护影响评估并记录。",
+            "key": "pipia"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      },
+      {
+        "id": "cross_border",
+        "name": "数据出境合规",
+        "short": "数据出境",
+        "authority": "网信部门",
+        "evidence_track": "COMMON",
+        "decision": "not_required",
+        "decision_label": "不需要",
+        "confidence": "medium",
+        "confidence_label": "中",
+        "reasons": [
+          "当前未发现数据出境场景；如更换境外模型/云服务，需重新评估。"
+        ],
+        "actions": [],
+        "basis": [
+          {
+            "law": "《中华人民共和国个人信息保护法》《网络数据安全管理条例》",
+            "article": "个人信息出境相关条款",
+            "url": "https://www.gov.cn/zhengce/content/202409/content_6977766.htm",
+            "note": "向境外提供个人信息或重要数据，应判断适用安全评估、标准合同、认证等路径。",
+            "key": "data_export"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      },
+      {
+        "id": "double_new",
+        "name": "具有舆论属性或社会动员能力的互联网信息服务安全评估",
+        "short": "双新评估",
+        "authority": "属地网信办/公安",
+        "evidence_track": "COMMON",
+        "decision": "conditional",
+        "decision_label": "视情况",
+        "confidence": "medium",
+        "confidence_label": "中",
+        "reasons": [
+          "服务可能具有舆论属性/社会动员能力，或涉及新闻、社交、直播、短视频等场景；上线新应用/新功能时可能触发双新评估。"
+        ],
+        "actions": [
+          "向属地网信办确认是否要求双新评估，并保留书面口径。"
+        ],
+        "basis": [
+          {
+            "law": "《具有舆论属性或社会动员能力的互联网信息服务安全评估规定》",
+            "article": "第二条、第三条",
+            "url": "https://www.cac.gov.cn/2018-11/15/c_1123716072.htm",
+            "note": "具有舆论属性或社会动员能力的信息服务上线新应用、新功能等情形，应按规定开展安全评估。",
+            "key": "double_new"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      },
+      {
+        "id": "post_filing",
+        "name": "备案后变更与年度合规",
+        "short": "备案后",
+        "authority": "网信办/工信部",
+        "evidence_track": "POST",
+        "decision": "required",
+        "decision_label": "需要",
+        "confidence": "high",
+        "confidence_label": "高",
+        "reasons": [
+          "已触发备案/登记/评估的事项，在上线后仍有变更、年度核验/自查、标识、日志、应急和注销义务。"
+        ],
+        "actions": [
+          "把变更、年度核验、日志留存、投诉和演练纳入合规日历。"
+        ],
+        "basis": [
+          {
+            "law": "《互联网信息服务算法推荐管理规定》《生成式人工智能服务管理暂行办法》",
+            "article": "变更、注销与年度核验相关条款",
+            "url": "https://beian.cac.gov.cn/",
+            "note": "备案/登记不是一次性动作；变更、注销、年度核验、标识、日志和应急需持续管理。",
+            "key": "post_filing"
+          }
+        ],
+        "unknowns": [],
+        "satisfied": false,
+        "note": ""
+      }
+    ],
+    "open_questions": [],
+    "next_actions": [
+      {
+        "priority": "P1",
+        "action": "准备生成式 AI 登记：准备上线登记表、模型备案证明、授权协议、应用侧安全措施说明和测试记录。",
+        "reason": "仅调用已备案模型并封装应用/功能，登记对象是应用，不是基础模型。"
+      },
+      {
+        "priority": "P1",
+        "action": "准备算法备案：把应用侧算法与模型提供方算法分开描述，不把模型备案号当作应用算法备案号。",
+        "reason": "生成能力来自已备案模型，但应用自身还使用推荐、排序、检索、调度或深度合成算法，且具有舆论属性。"
+      },
+      {
+        "priority": "P1",
+        "action": "准备AI 内容标识：按内容模态列出页面、分享卡片、下载、复制、导出、API 返回的标识样例。",
+        "reason": "生成合成内容标识是普遍义务，不以是否完成备案为前提。"
+      },
+      {
+        "priority": "P1",
+        "action": "准备ICP 备案：核对 ICP 备案主体、域名与申报主体一致。",
+        "reason": "通过网站向用户提供服务，应办理 ICP 备案。"
+      },
+      {
+        "priority": "P1",
+        "action": "准备App 备案：核对 App 名称、包名、主体与备案信息一致。",
+        "reason": "以 App/小程序形态提供服务，应履行 App 备案。"
+      },
+      {
+        "priority": "P1",
+        "action": "准备备案后：把变更、年度核验、日志留存、投诉和演练纳入合规日历。",
+        "reason": "已触发备案/登记/评估的事项，在上线后仍有变更、年度核验/自查、标识、日志、应急和注销义务。"
+      }
+    ],
+    "caveats": [
+      "判型是申报辅助，不是法律意见；最终以属地网信办书面或电话确认口径为准。",
+      "“需要”表示按当前事实应纳入申报计划，不代表一定通过；“不需要”应书面记录理由。",
+      "若产品、模型、用户范围或内容形态发生变化，必须重新判型。"
+    ]
+  },
+  "tasks": [
+    {
+      "key": "track:genai_registration",
+      "title": "生成式 AI 登记：准备材料",
+      "priority": "P1",
+      "owner": "合规",
+      "source": "diagnosis",
+      "reason": "仅调用已备案模型并封装应用/功能，登记对象是应用，不是基础模型。",
+      "action": "准备上线登记表、模型备案证明、授权协议、应用侧安全措施说明和测试记录。",
+      "id": "T-001",
+      "status": "open",
+      "created_at": "2026-12-02T15:55:20+08:00"
+    },
+    {
+      "key": "track:algorithm_filing",
+      "title": "算法备案：准备材料",
+      "priority": "P1",
+      "owner": "合规",
+      "source": "diagnosis",
+      "reason": "生成能力来自已备案模型，但应用自身还使用推荐、排序、检索、调度或深度合成算法，且具有舆论属性。",
+      "action": "把应用侧算法与模型提供方算法分开描述，不把模型备案号当作应用算法备案号。",
+      "id": "T-002",
+      "status": "open",
+      "created_at": "2026-12-02T15:55:20+08:00"
+    },
+    {
+      "key": "track:labeling",
+      "title": "AI 内容标识：准备材料",
+      "priority": "P1",
+      "owner": "合规",
+      "source": "diagnosis",
+      "reason": "生成合成内容标识是普遍义务，不以是否完成备案为前提。",
+      "action": "按内容模态列出页面、分享卡片、下载、复制、导出、API 返回的标识样例。",
+      "id": "T-003",
+      "status": "open",
+      "created_at": "2026-12-02T15:55:20+08:00"
+    },
+    {
+      "key": "track:icp",
+      "title": "ICP 备案：准备材料",
+      "priority": "P1",
+      "owner": "合规",
+      "source": "diagnosis",
+      "reason": "通过网站向用户提供服务，应办理 ICP 备案。",
+      "action": "核对 ICP 备案主体、域名与申报主体一致。",
+      "id": "T-004",
+      "status": "open",
+      "created_at": "2026-12-02T15:55:20+08:00"
+    },
+    {
+      "key": "track:app_record",
+      "title": "App 备案：准备材料",
+      "priority": "P1",
+      "owner": "合规",
+      "source": "diagnosis",
+      "reason": "以 App/小程序形态提供服务，应履行 App 备案。",
+      "action": "核对 App 名称、包名、主体与备案信息一致。",
+      "id": "T-005",
+      "status": "open",
+      "created_at": "2026-12-02T15:55:20+08:00"
+    },
+    {
+      "key": "track:post_filing",
+      "title": "备案后：准备材料",
+      "priority": "P1",
+      "owner": "合规",
+      "source": "diagnosis",
+      "reason": "已触发备案/登记/评估的事项，在上线后仍有变更、年度核验/自查、标识、日志、应急和注销义务。",
+      "action": "把变更、年度核验、日志留存、投诉和演练纳入合规日历。",
+      "id": "T-006",
+      "status": "open",
+      "created_at": "2026-12-02T15:55:20+08:00"
+    },
+    {
+      "key": "diagnosis:facts",
+      "title": "补齐单一事实表并确认主体/产品/模型信息",
+      "priority": "P1",
+      "owner": "合规",
+      "source": "diagnosis",
+      "reason": "所有材料从同一张事实表取值，避免跨文件不一致。",
+      "action": "python3 -m anxiaobei fact list <案件>",
+      "id": "T-007",
+      "status": "open",
+      "created_at": "2026-12-02T15:55:20+08:00"
+    }
+  ],
+  "notes": []
+}

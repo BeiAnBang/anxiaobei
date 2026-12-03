@@ -1,0 +1,242 @@
+{
+  "generated_at": "2026-12-03T11:47:04+08:00",
+  "case_id": "case-智绘营销内容中台-20261202",
+  "materials_dir": "examples/self-service-case/materials",
+  "files": [
+    {
+      "path": "01-生成式AI服务登记表.md",
+      "method": "text",
+      "size": 1165,
+      "pages": null,
+      "chars": 561,
+      "status": "parsed",
+      "error": ""
+    },
+    {
+      "path": "02-应用侧安全措施说明.md",
+      "method": "text",
+      "size": 1525,
+      "pages": null,
+      "chars": 608,
+      "status": "parsed",
+      "error": ""
+    },
+    {
+      "path": "03-算法安全自评估摘要.md",
+      "method": "text",
+      "size": 1400,
+      "pages": null,
+      "chars": 630,
+      "status": "parsed",
+      "error": ""
+    },
+    {
+      "path": "04-模型授权与备案证明摘要.md",
+      "method": "text",
+      "size": 666,
+      "pages": null,
+      "chars": 282,
+      "status": "parsed",
+      "error": ""
+    }
+  ],
+  "facts": [
+    {
+      "key": "company_name",
+      "label": "主体全称",
+      "value": "杭州云笺科技有限公司",
+      "found_in": [
+        "01-生成式AI服务登记表.md",
+        "04-模型授权与备案证明摘要.md"
+      ],
+      "mismatches": [],
+      "status": "found"
+    },
+    {
+      "key": "credit_code",
+      "label": "统一社会信用代码",
+      "value": "91330106MA2H8XYZ4K",
+      "found_in": [
+        "01-生成式AI服务登记表.md"
+      ],
+      "mismatches": [],
+      "status": "found"
+    },
+    {
+      "key": "legal_representative",
+      "label": "法定代表人",
+      "value": "林知远",
+      "found_in": [
+        "01-生成式AI服务登记表.md"
+      ],
+      "mismatches": [],
+      "status": "found"
+    },
+    {
+      "key": "product_name",
+      "label": "产品名称",
+      "value": "智绘营销",
+      "found_in": [
+        "01-生成式AI服务登记表.md",
+        "02-应用侧安全措施说明.md",
+        "03-算法安全自评估摘要.md",
+        "04-模型授权与备案证明摘要.md"
+      ],
+      "mismatches": [],
+      "status": "found"
+    },
+    {
+      "key": "domain",
+      "label": "域名",
+      "value": "demo-yunjian.example.com",
+      "found_in": [
+        "01-生成式AI服务登记表.md"
+      ],
+      "mismatches": [],
+      "status": "found"
+    },
+    {
+      "key": "app_package",
+      "label": "App 包名",
+      "value": "com.yunjian.zhihui",
+      "found_in": [
+        "01-生成式AI服务登记表.md"
+      ],
+      "mismatches": [],
+      "status": "found"
+    },
+    {
+      "key": "icp_number",
+      "label": "ICP 备案号",
+      "value": "浙ICP备2026001234号",
+      "found_in": [
+        "01-生成式AI服务登记表.md"
+      ],
+      "mismatches": [],
+      "status": "found"
+    },
+    {
+      "key": "app_record_number",
+      "label": "App 备案号",
+      "value": "浙APP备2026005678号",
+      "found_in": [
+        "01-生成式AI服务登记表.md"
+      ],
+      "mismatches": [],
+      "status": "found"
+    },
+    {
+      "key": "model_name",
+      "label": "模型名称",
+      "value": "云枢YS-3",
+      "found_in": [
+        "01-生成式AI服务登记表.md",
+        "02-应用侧安全措施说明.md",
+        "03-算法安全自评估摘要.md",
+        "04-模型授权与备案证明摘要.md"
+      ],
+      "mismatches": [],
+      "status": "found"
+    },
+    {
+      "key": "model_filing_number",
+      "label": "模型备案号",
+      "value": "网信备33010000000000001号",
+      "found_in": [
+        "01-生成式AI服务登记表.md",
+        "04-模型授权与备案证明摘要.md"
+      ],
+      "mismatches": [],
+      "status": "found"
+    },
+    {
+      "key": "safety_officer",
+      "label": "算法安全责任人",
+      "value": "周宁",
+      "found_in": [
+        "01-生成式AI服务登记表.md",
+        "03-算法安全自评估摘要.md"
+      ],
+      "mismatches": [],
+      "status": "found"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "blocker",
+      "code": "doc.placeholder",
+      "file": "02-应用侧安全措施说明.md",
+      "line": 41,
+      "message": "发现未完成文字：'待补充'",
+      "suggestion": "定稿前替换为真实内容；如为示例文档，请勿直接提交。",
+      "excerpt": "- 测试环境与生产环境的版本对照表：待补充。",
+      "fact": ""
+    },
+    {
+      "severity": "warning",
+      "code": "evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 20,
+      "message": "文中引用证据 A-02，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。",
+      "excerpt": "| 违法不良信息 | 用户输入诱导生成违规内容 | 输入过滤、输出审核、关键词库、人工复核 | A-02、A-08 |",
+      "fact": ""
+    },
+    {
+      "severity": "warning",
+      "code": "evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 20,
+      "message": "文中引用证据 A-08，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。",
+      "excerpt": "| 违法不良信息 | 用户输入诱导生成违规内容 | 输入过滤、输出审核、关键词库、人工复核 | A-02、A-08 |",
+      "fact": ""
+    },
+    {
+      "severity": "warning",
+      "code": "evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 21,
+      "message": "文中引用证据 A-04，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。",
+      "excerpt": "| 算法歧视 | 模板推荐对部分行业降权 | 特征审计、人工抽查、申诉通道 | A-04 |",
+      "fact": ""
+    },
+    {
+      "severity": "warning",
+      "code": "evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 22,
+      "message": "文中引用证据 A-09，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。",
+      "excerpt": "| 沉迷与过度使用 | 高频生成依赖 | 使用时长提示、单日额度 | A-09 |",
+      "fact": ""
+    },
+    {
+      "severity": "warning",
+      "code": "evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 23,
+      "message": "文中引用证据 L-01，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。",
+      "excerpt": "| 标识缺失 | 导出图片丢失标识 | 服务端写入元数据、导出校验 | L-01、L-02 |",
+      "fact": ""
+    },
+    {
+      "severity": "warning",
+      "code": "evidence.ref.pending",
+      "file": "03-算法安全自评估摘要.md",
+      "line": 23,
+      "message": "文中引用证据 L-02，但该证据尚未通过",
+      "suggestion": "证据通过后再在报告中引用，或标注为待补。",
+      "excerpt": "| 标识缺失 | 导出图片丢失标识 | 服务端写入元数据、导出校验 | L-01、L-02 |",
+      "fact": ""
+    }
+  ],
+  "summary": {
+    "files": 4,
+    "parsed": 4,
+    "blockers": 1,
+    "warnings": 6
+  }
+}

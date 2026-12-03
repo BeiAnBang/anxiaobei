@@ -34,6 +34,30 @@
 | `reviewer` | 内审人 |
 | `notes` | 缺口、风险、属地特殊要求 |
 
+另有 `claims.csv` 记录“报告中的每句结论 → 证据 ID”：
+
+| 字段 | 说明 |
+|---|---|
+| `claim_id` | 主张编号，如 `CL-01` |
+| `track` | `COMMON` / `ALGO` / `GENAI-FILING` / `GENAI-REG` / `LABEL` / `PERSONA` / `POST` |
+| `section` | 报告章节或材料位置 |
+| `claim` | 一句可验证的结论，不写形容词堆砌 |
+| `claim_type` | `事实` / `依据` / `措施` / `测试` / `结果` |
+| `evidence_ids` | 关联证据 ID，多个用分号分隔 |
+| `status` | `待证` / `已证` / `不适用` |
+| `owner` | 该主张的负责人 |
+
+工作台命令：
+
+```bash
+python3 -m anxiaobei evidence init 案件目录
+python3 -m anxiaobei evidence check 案件目录
+python3 -m anxiaobei claim prove 案件目录 CL-01 C-01
+python3 -m anxiaobei graph 案件目录
+```
+
+规则：主张标“已证”前，关联证据必须存在且状态为“通过”；报告定稿前，不应还有“待证”主张。
+
 ---
 
 ## 三、工作节奏

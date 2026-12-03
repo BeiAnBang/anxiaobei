@@ -77,6 +77,7 @@
 | [test-set.csv](test-set.csv) | 36 行示例题库（仅结构演示） |
 | [risk-taxonomy.csv](risk-taxonomy.csv) | 31 类风险与最低题量/词量 |
 | [evidence-index.csv](evidence-index.csv) | 72 项主证据台账 |
+| [claims-template.csv](claims-template.csv) | 16 项标准主张—证据映射，工作台初始化时按判型筛选 |
 | [compliance-calendar.csv](compliance-calendar.csv) | 备案后合规日历 |
 | [risk-register.csv](risk-register.csv) | 风险登记册 |
 | [project-plan.yaml](project-plan.yaml) | 项目计划模板 |
@@ -127,7 +128,8 @@
 ```bash
 python3 scripts/validate_pack.py --links
 python3 scripts/validate_pack.py --evidence examples/fictional-ai-news/evidence-index.csv
-python3 -m py_compile scripts/*.py
+python3 -m unittest discover -s tests
+python3 -m py_compile scripts/*.py anxiaobei/*.py
 ```
 
 期望结果：
@@ -135,6 +137,7 @@ python3 -m py_compile scripts/*.py
 - Markdown 本地链接失效 0 个；
 - 模板结构检查通过；
 - 证据台账 72 项（仓库主台账）或示例台账 35 项（虚构示例）；
+- 主张模板 16 项，引用的证据 ID 都能在主台账找到；
 - 无未替换的 `[TODO]`/`[XXX]`/`待补充：`。
 
 > 示例题库只有 36 行，`--coverage` 会按 GB/T 45654 报数量不足，这是故意演示，不是模板错误。

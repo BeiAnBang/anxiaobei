@@ -55,7 +55,15 @@
 3. 用 [service-lines.md](../diagnosis/service-lines.md) 确认是否叠加算法备案、拟人化评估、双新评估；
 4. 输出判型表：事项、是否需要、法律依据、受理方、关键前置、待确认项。
 
-**输出**：判型备忘（1—2 页）。
+**工作台**：
+
+```bash
+python3 -m anxiaobei init ~/cases/our-ai --name "项目名" --company "主体全称" --region "浙江" --product "产品名"
+python3 -m anxiaobei set ~/cases/our-ai intake.serves_prc_public yes intake.public_opinion yes intake.has_generative_ai yes
+python3 -m anxiaobei diagnose ~/cases/our-ai
+```
+
+**输出**：判型备忘（1—2 页），以及 `case.json`、`diagnosis.md`、`diagnosis.json`、任务清单。
 
 **通过标准**：
 
@@ -101,7 +109,15 @@
 3. 建 [evidence-index.csv](../templates/evidence-index.csv)，给每项材料指定 owner、版本、日期、状态；
 4. 建风险登记册 [risk-register.csv](../templates/risk-register.csv)。
 
-**输出**：项目计划、证据台账、风险登记册、预算。
+**工作台**：
+
+```bash
+python3 -m anxiaobei fact set ~/cases/our-ai credit_code 91330100MA2ABCDE12 --source 营业执照
+python3 -m anxiaobei evidence init ~/cases/our-ai
+python3 -m anxiaobei next ~/cases/our-ai
+```
+
+**输出**：项目计划、证据台账、风险登记册、预算；工作台生成 `evidence.csv`、`claims.csv` 和动态下一步。
 
 **通过标准**：
 
@@ -277,7 +293,15 @@
 4. 做一次模拟审核：让没参与写材料的人按清单找问题；
 5. 冻结版本，生成 manifest。
 
-**输出**：内审问题清单、修订版材料、版本冻结记录。
+**工作台**：
+
+```bash
+python3 -m anxiaobei review ~/cases/our-ai --materials ~/cases/our-ai/materials
+python3 -m anxiaobei evidence check ~/cases/our-ai
+python3 -m anxiaobei claim check ~/cases/our-ai
+```
+
+**输出**：内审问题清单、修订版材料、版本冻结记录；工作台生成 `review/latest.md` 和证据图谱。
 
 **通过标准**：
 
@@ -303,7 +327,15 @@
 4. 按属地要求线上填报/线下递交；
 5. 保存回执、受理号、提交版本。
 
-**输出**：提交包、manifest、回执/受理号。
+**工作台**：
+
+```bash
+python3 -m anxiaobei preflight ~/cases/our-ai --packet ~/cases/our-ai/packet
+```
+
+预检会核对判型是否过期、核心事实、必交证据、主张—证据、材料审查结论、manifest 和 SHA-256。
+
+**输出**：提交包、manifest、回执/受理号；工作台生成 `preflight/latest.md`。
 
 **通过标准**：
 
@@ -395,18 +427,22 @@ python3 scripts/validate_pack.py --links
 # 2. 虚构示例的证据台账
 python3 scripts/validate_pack.py --evidence examples/fictional-ai-news/evidence-index.csv
 
-# 3. 脚本语法
-python3 -m py_compile scripts/*.py
+# 3. 工作台单元测试
+python3 -m unittest discover -s tests
 
-# 4. 示例题库覆盖（预期报数量不足，用于演示）
+# 4. 脚本语法
+python3 -m py_compile scripts/*.py anxiaobei/*.py
+
+# 5. 示例题库覆盖（预期报数量不足，用于演示）
 python3 scripts/validate_pack.py --coverage \
   --test-set examples/fictional-ai-news/test-set-sample.csv
 ```
 
 期望：
 
-- 第 1—3 条通过；
-- 第 4 条按 GB/T 45654 报数量不足，因为示例只有 36 行，这是故意保留的演示。
+- 第 1—4 条通过；
+- 第 5 条按 GB/T 45654 报数量不足，因为示例只有 36 行，这是故意保留的演示。
+- 如需演示工作台阻断，运行 `python3 -m anxiaobei review examples/self-service-case --materials examples/self-service-case/materials`，预期返回非 0，因为示例故意留了“待补充”。
 
 ---
 
