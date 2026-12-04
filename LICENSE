@@ -13,10 +13,11 @@ Copyright (c) 2026 BeiAnBang
 
 ## 代码与脚本
 
-`scripts/` 下的代码采用 **Apache License 2.0**。
+`anxiaobei/` 下的 Python 代码、`tests/`、`pyproject.toml` 和 `scripts/` 下的脚本采用 **Apache License 2.0**。
 
 - 许可全文：<https://www.apache.org/licenses/LICENSE-2.0>
 - 除非另有说明，提交的代码默认按 Apache-2.0 授权。
+- `anxiaobei/data/` 下的 CSV 是 `references/` 模板的内置副本，随源模板按 CC BY-SA 4.0 授权。
 
 ## 第三方与参考材料
 

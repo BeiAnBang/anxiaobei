@@ -15,9 +15,26 @@ PREFLIGHT_DIR = "preflight"
 GRAPH_MD = "evidence-graph.md"
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-TEMPLATE_EVIDENCE = REPO_ROOT / "references/templates/evidence-index.csv"
-TEMPLATE_CLAIMS = REPO_ROOT / "references/templates/claims-template.csv"
-LOCAL_AUTHORITIES = REPO_ROOT / "references/laws/local-authorities.csv"
+DATA_DIR = Path(__file__).resolve().parent / "data"
+
+
+def _template_path(name: str, canonical: Path) -> Path:
+    """优先使用仓库最新模板；安装为 wheel 时退回包内置数据。"""
+    if canonical.exists():
+        return canonical
+    packaged = DATA_DIR / name
+    return packaged if packaged.exists() else canonical
+
+
+TEMPLATE_EVIDENCE = _template_path(
+    "evidence-index.csv", REPO_ROOT / "references/templates/evidence-index.csv"
+)
+TEMPLATE_CLAIMS = _template_path(
+    "claims-template.csv", REPO_ROOT / "references/templates/claims-template.csv"
+)
+LOCAL_AUTHORITIES = _template_path(
+    "local-authorities.csv", REPO_ROOT / "references/laws/local-authorities.csv"
+)
 
 YES_NO_UNKNOWN = ("yes", "no", "unknown")
 YES_NO = ("yes", "no")
@@ -94,6 +111,13 @@ CLAIM_TYPES = ("事实", "依据", "措施", "测试", "结果")
 CLAIM_STATUS = ("待证", "已证", "不适用")
 EVIDENCE_STATUS = ("待准备", "准备中", "待审", "通过", "不通过", "不适用")
 EVIDENCE_REQUIRED = ("必交", "条件", "建议")
+TASK_STATUSES = ("open", "doing", "blocked", "done")
+TASK_PRIORITIES = ("P0", "P1", "P2", "P3")
+PREFLIGHT_RESULT_LABELS = {
+    "ready": "可提交",
+    "ready_with_warnings": "有警告",
+    "blocked": "阻断",
+}
 
 TRACKS = {
     "genai_filing": {

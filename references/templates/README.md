@@ -130,6 +130,7 @@ python3 scripts/validate_pack.py --links
 python3 scripts/validate_pack.py --evidence examples/fictional-ai-news/evidence-index.csv
 python3 -m unittest discover -s tests
 python3 -m py_compile scripts/*.py anxiaobei/*.py
+python3 -m anxiaobei doctor
 ```
 
 期望结果：
@@ -138,6 +139,7 @@ python3 -m py_compile scripts/*.py anxiaobei/*.py
 - 模板结构检查通过；
 - 证据台账 72 项（仓库主台账）或示例台账 35 项（虚构示例）；
 - 主张模板 16 项，引用的证据 ID 都能在主台账找到；
+- `anxiaobei/data/` 内置模板与 `references/` 源文件一致；
 - 无未替换的 `[TODO]`/`[XXX]`/`待补充：`。
 
 > 示例题库只有 36 行，`--coverage` 会按 GB/T 45654 报数量不足，这是故意演示，不是模板错误。

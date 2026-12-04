@@ -15,8 +15,12 @@ from .constants import (
     EVIDENCE_CSV,
     EVIDENCE_STATUS,
     QUESTIONS,
+    TASK_PRIORITIES,
+    TASK_STATUSES,
     TRACKS,
 )
+from .dashboard import write_dashboard
+from .doctor import render_doctor, run_doctor
 from .diagnosis import apply_diagnosis, render_markdown as render_diagnosis
 from .evidence import (
     add_claim,
@@ -31,6 +35,7 @@ from .evidence import (
     set_evidence,
     write_graph,
 )
+from .portfolio import collect_cases, render_cases
 from .preflight import preflight, render_preflight, write_preflight
 from .review import render_review, review_materials, write_review
 from .util import AnxiaobeiError, ensure_list, load_json
@@ -459,6 +464,83 @@ def cmd_fact(args: argparse.Namespace) -> int:
     raise AnxiaobeiError(f"未知 fact action：{args.action}")
 
 
+def cmd_task(args: argparse.Namespace) -> int:
+    store = _load(args.path)
+    if args.action == "list":
+        tasks = list(store.tasks())
+        if args.status:
+            tasks = [task for task in tasks if task.get("status") == args.status]
+        status_order = {"doing": 0, "blocked": 1, "open": 2, "done": 3}
+        tasks.sort(key=lambda task: (status_order.get(task.get("status", "open"), 9), task.get("priority", "P9"), task.get("id", "")))
+        if args.json:
+            _print_json({"tasks": tasks})
+            return 0
+        print(f"# 任务：{store.data.get('project', {}).get('name', store.data.get('case_id'))}")
+        print()
+        if not tasks:
+            print("没有符合条件的任务。")
+            return 0
+        print("| ID | 优先级 | 状态 | 负责人 | 任务 | 来源 |")
+        print("|---|---|---|---|---|---|")
+        for task in tasks:
+            print(
+                f"| {task.get('id', '')} | {task.get('priority', '')} | {task.get('status', '')} | "
+                f"{task.get('owner', '') or '—'} | {task.get('title', '')} | {task.get('source', '')} |"
+            )
+        return 0
+    if args.action == "add":
+        task = store.add_task(
+            title=args.title,
+            priority=args.priority,
+            owner=args.owner,
+            action=args.task_action,
+            reason=args.reason,
+        )
+        if args.json:
+            _print_json(task)
+        else:
+            print(f"已新增任务：{task['id']} {task['title']}")
+        return 0
+    if args.action == "set":
+        task = store.task_done(args.task_id, args.status)
+        if args.json:
+            _print_json(task)
+        else:
+            print(f"任务已更新：{task.get('id')} -> {task.get('status')}")
+        return 0
+    raise AnxiaobeiError(f"未知任务操作：{args.action}")
+
+
+def cmd_cases(args: argparse.Namespace) -> int:
+    rows = collect_cases(Path(args.root))
+    if args.json:
+        _print_json({"root": str(Path(args.root)), "count": len(rows), "cases": rows})
+    else:
+        print(render_cases(rows, Path(args.root)))
+    return 0
+
+
+def cmd_dashboard(args: argparse.Namespace) -> int:
+    store = _load(args.path)
+    output = Path(args.output) if args.output else None
+    path = write_dashboard(store, output)
+    if args.json:
+        _print_json({"path": str(path), "case_id": store.data.get("case_id", "")})
+    else:
+        print(f"已生成案件看板：{path}")
+        print("用浏览器打开即可查看；文件自包含，不依赖网络。")
+    return 0
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    result = run_doctor(Path(args.case) if args.case else None)
+    if args.json:
+        _print_json(result)
+    else:
+        print(render_doctor(result))
+    return 0 if result["ok"] else 1
+
+
 def cmd_tracks(args: argparse.Namespace) -> int:
     rows = []
     for track_id, meta in TRACKS.items():
@@ -546,6 +628,45 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("tracks", help="列出判型事项与证据轨道")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_tracks)
+
+    p = sub.add_parser("task", help="查看和推进任务")
+    task_sub = p.add_subparsers(dest="action", required=True)
+    q = task_sub.add_parser("list", help="列出任务")
+    q.add_argument("path")
+    q.add_argument("--status", choices=TASK_STATUSES)
+    q.add_argument("--json", action="store_true")
+    q.set_defaults(func=cmd_task)
+    q = task_sub.add_parser("add", help="新增自定义任务")
+    q.add_argument("path")
+    q.add_argument("--title", required=True)
+    q.add_argument("--priority", choices=TASK_PRIORITIES, default="P2")
+    q.add_argument("--owner", default="")
+    q.add_argument("--action", dest="task_action", default="")
+    q.add_argument("--reason", default="")
+    q.add_argument("--json", action="store_true")
+    q.set_defaults(func=cmd_task)
+    q = task_sub.add_parser("set", help="更新任务状态")
+    q.add_argument("path")
+    q.add_argument("task_id")
+    q.add_argument("status", choices=TASK_STATUSES)
+    q.add_argument("--json", action="store_true")
+    q.set_defaults(func=cmd_task)
+
+    p = sub.add_parser("cases", help="总览一个目录下的多个案件")
+    p.add_argument("root")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_cases)
+
+    p = sub.add_parser("dashboard", help="生成自包含的案件 HTML 看板")
+    p.add_argument("path")
+    p.add_argument("--output", help="输出路径，默认 <案件>/dashboard.html")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_dashboard)
+
+    p = sub.add_parser("doctor", help="检查运行环境与案件完整性")
+    p.add_argument("--case", help="同时检查一个案件目录")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_doctor)
 
     p = sub.add_parser("evidence", help="证据台账")
     ev_sub = p.add_subparsers(dest="action", required=True)

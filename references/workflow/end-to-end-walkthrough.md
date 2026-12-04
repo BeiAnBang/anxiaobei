@@ -114,6 +114,7 @@ python3 -m anxiaobei diagnose ~/cases/our-ai
 ```bash
 python3 -m anxiaobei fact set ~/cases/our-ai credit_code 91330100MA2ABCDE12 --source 营业执照
 python3 -m anxiaobei evidence init ~/cases/our-ai
+python3 -m anxiaobei task add ~/cases/our-ai --title "完成内部立项" --priority P1 --owner 合规
 python3 -m anxiaobei next ~/cases/our-ai
 ```
 
@@ -299,9 +300,11 @@ python3 -m anxiaobei next ~/cases/our-ai
 python3 -m anxiaobei review ~/cases/our-ai --materials ~/cases/our-ai/materials
 python3 -m anxiaobei evidence check ~/cases/our-ai
 python3 -m anxiaobei claim check ~/cases/our-ai
+python3 -m anxiaobei task list ~/cases/our-ai
+python3 -m anxiaobei dashboard ~/cases/our-ai
 ```
 
-**输出**：内审问题清单、修订版材料、版本冻结记录；工作台生成 `review/latest.md` 和证据图谱。
+**输出**：内审问题清单、修订版材料、版本冻结记录；工作台生成 `review/latest.md`、证据图谱和可分享的 `dashboard.html`。
 
 **通过标准**：
 

@@ -1,6 +1,6 @@
 ---
 name: anxiaobei
-version: 2.2.0
+version: 2.3.0
 description: "An Xiaobei (案小备) is a self-service China AI filing agent for enterprises, with an installable skill and a zero-dependency CLI case workbench. It diagnoses whether a product needs CAC algorithm filing, generative-AI service filing or registration, anthropomorphic-interaction assessment, AI content labeling, ICP/App filing, MLPS or dual-new assessment; builds evidence-backed material packs; drafts security-assessment reports; reviews uploaded documents; guides the 2026 beian.cac.gov.cn workflow and local CAC submission; and manages post-filing changes, annual review and cancellation. Triggered by: 算法备案, 大模型备案, 大模型登记, 生成式AI备案, 深度合成备案, 拟人化互动, AI标识, 安全评估报告, 算法合规, 备案驳回, beian.cac"
 description_zh: "案小备（An Xiaobei）：面向企业自助申报的中国 AI 合规 agent，含可安装 skill 与零依赖 CLI 案件工作台。判断是否需要算法备案、生成式人工智能服务备案/登记、拟人化互动安全评估、AI 内容标识、ICP/App 备案、等保或双新评估；生成证据可核验的材料包；起草安全评估报告；审查上传材料；指导 2026 年备案系统与属地网信办递交；管理备案后变更、年度核验与注销。触发词：算法备案、大模型备案、大模型登记、生成式AI备案、深度合成备案、拟人化互动、AI标识、安全评估报告、算法合规、备案驳回"
 user-invocable: true
@@ -113,7 +113,33 @@ python3 -m anxiaobei graph ~/cases/our-ai
 - 条件项不能一直挂着“待准备”：判断适用就转必交，不适用就标“不适用”并写理由；
 - 报告里引用证据用台账 ID，不要写“见附件”这种无法追踪的表述。
 
-### 3.3 材料审查与提交预检
+### 3.3 任务、组合与看板
+
+```bash
+# 任务：自动任务 + 自定义任务
+python3 -m anxiaobei task list ~/cases/our-ai
+python3 -m anxiaobei task add ~/cases/our-ai --title "约算法负责人访谈" --priority P1 --owner 合规
+python3 -m anxiaobei task set ~/cases/our-ai T-001 doing
+python3 -m anxiaobei task set ~/cases/our-ai T-001 done
+
+# 多案件总览
+python3 -m anxiaobei cases ~/cases
+
+# 生成自包含 HTML 看板（默认写入 <案件>/dashboard.html）
+python3 -m anxiaobei dashboard ~/cases/our-ai
+
+# 环境与案件完整性
+python3 -m anxiaobei doctor --case ~/cases/our-ai
+```
+
+规则：
+
+- 任务状态只用 `open/doing/blocked/done`；`done` 会记录完成时间，重新打开会清除；
+- 看板是本地静态文件，适合内部分享和打印，不是审批结论，也不代表审核通过概率；
+- `cases` 只扫描目录下含 `case.json` 的案件，不递归猜测；
+- 安装为 Python 包后，所有命令可用 `anxiaobei` 替代 `python3 -m anxiaobei`。
+
+### 3.4 材料审查与提交预检
 
 ```bash
 python3 -m anxiaobei review ~/cases/our-ai --materials ~/cases/our-ai/materials
@@ -127,16 +153,16 @@ python3 -m anxiaobei preflight ~/cases/our-ai --packet ~/cases/our-ai/packet
 - 预检通过只表示结构、证据、事实和文件完整性未发现阻断，**不保证审核通过**；
 - 不自动提交、不自动盖章；提交前必须由企业负责人和经办人人工复核。
 
-### 3.4 支持格式与降级
+### 3.5 支持格式与降级
 
 - 文本、Markdown、CSV、JSON、HTML、XML、YAML；
 - `.docx`、`.xlsx` 用标准库解析；
 - `.pdf` 调用 `pdftotext`，没安装时明确提示转文本/DOCX，不假装读过；
 - 图片、扫描件、压缩包提示不可读，需 OCR/解压或人工核对。
 
-### 3.5 示例
+### 3.6 示例
 
-`examples/self-service-case/` 是一个完整的虚构案件，包含 `case.json`、判型报告、46 项证据、10 项主张、4 份材料、审查和预检结果。它故意保留一处占位符和一个未通过证据，用来演示阻断项，不是“可提交模板”。
+`examples/self-service-case/` 是一个完整的虚构案件，包含 `case.json`、判型报告、46 项证据、10 项主张、4 份材料、任务、审查、预检和 HTML 看板。它故意保留一处占位符和未通过证据，用来演示阻断项，不是“可提交模板”。
 
 ---
 
@@ -541,7 +567,7 @@ python3 scripts/validate_pack.py --evidence 你的台账.csv --packet ./提交�
 | 风险登记 | [risk-register.csv](references/templates/risk-register.csv) |
 | 填好的虚构样例 | [examples/fictional-ai-news/](examples/fictional-ai-news/) |
 | 带案件工作台产物的示例 | [examples/self-service-case/](examples/self-service-case/) |
-| 可执行工作台 | `python3 -m anxiaobei`；源码在 [anxiaobei/](anxiaobei/) |
+| 可执行工作台 | `python3 -m anxiaobei` 或安装后的 `anxiaobei`；源码在 [anxiaobei/](anxiaobei/) |
 | 工作台测试 | `python3 -m unittest discover -s tests`；用例在 [tests/](tests/) |
 | 校验与组包脚本 | [scripts/validate_pack.py](scripts/validate_pack.py)、[scripts/build_packet.py](scripts/build_packet.py) |
 

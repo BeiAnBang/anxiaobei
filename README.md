@@ -89,10 +89,29 @@ ln -s /path/to/anxiaobei ~/.trae-cn/skills/anxiaobei
 
 > 目录名与路径以宿主文档为准；关键是 `SKILL.md` 位于 skill 根目录。
 
-安装后：
+安装好 skill 后：
 
 - 输入 `/anxiaobei`，或
 - 直接说触发词：**算法备案、大模型备案、大模型登记、生成式AI备案、拟人化互动、AI标识、安全评估报告、备案驳回**。
+
+### 作为 Python 工具安装（可选）
+
+如果企业团队想直接在终端使用案件工作台，而不是通过宿主 agent，可安装为独立命令：
+
+```bash
+# 在仓库目录
+pipx install .
+# 或
+python3 -m pip install --user .
+
+# 从 GitHub 直接安装
+pipx install git+https://github.com/BeiAnBang/anxiaobei.git
+
+anxiaobei --version
+anxiaobei doctor
+```
+
+安装后，文档中的 `python3 -m anxiaobei` 都可以替换为更短的 `anxiaobei`。
 
 ---
 
@@ -154,7 +173,7 @@ ln -s /path/to/anxiaobei ~/.trae-cn/skills/anxiaobei
 
 案小备自带一个零依赖 Python 工作台，把申报做成一个自包含的案件目录。适合企业自己跑、内网跑，或作为 agent 的确定性底座。
 
-要求：Python 3.10+。不需要安装第三方包。
+要求：Python 3.10+。不需要安装第三方包。以下命令同时支持 `python3 -m anxiaobei` 和安装后的 `anxiaobei`。
 
 ### 五步跑通
 
@@ -191,18 +210,44 @@ python3 -m anxiaobei preflight ~/cases/our-ai --materials ~/cases/our-ai/materia
 
 每条命令都可以加 `--json`，方便接入内部工单系统或 CI。
 
+### 日常推进：任务、组合与看板
+
+```bash
+# 查看任务，推进到进行中/完成/阻塞
+python3 -m anxiaobei task list ~/cases/our-ai
+python3 -m anxiaobei task set ~/cases/our-ai T-001 doing
+python3 -m anxiaobei task set ~/cases/our-ai T-001 done
+
+# 一次查看一个目录下的所有案件
+python3 -m anxiaobei cases ~/cases
+
+# 生成自包含、可打印、可内部分享的 HTML 看板
+python3 -m anxiaobei dashboard ~/cases/our-ai
+
+# 检查 Python、模板、PDF 工具和案件完整性
+python3 -m anxiaobei doctor --case ~/cases/our-ai
+```
+
+看板输出到 `<案件>/dashboard.html`，不依赖网络或外部 JS，适合发给负责人、打印归档或作为周会材料。它只展示案件现状，不会自动提交或改变判型。
+
+![案小备案件看板](assets/dashboard-preview.png)
+
 ### 命令地图
 
 | 阶段 | 命令 | 产出 |
 |---|---|---|
 | 案件 | `init` / `set` / `status` / `next` / `show` | `case.json`、案件摘要、下一步动作 |
 | 判型 | `intake` / `diagnose` | `diagnosis.json`、`diagnosis.md`、任务清单 |
+| 任务 | `task list` / `add` / `set` | 任务状态、完成时间、自定义任务 |
 | 事实 | `fact list` / `fact set` / `fact delete` | 单一事实表（同步主体/产品/模型字段） |
 | 证据 | `evidence init` / `list` / `set` / `check` | `evidence.csv`、自检结果 |
 | 主张 | `claim add` / `list` / `set` / `prove` / `check` | `claims.csv`、`evidence-graph.md` |
 | 审查 | `review --materials <目录>` | `review/latest.json`、`review/latest.md` |
 | 预检 | `preflight --packet <目录>` / `--materials <目录>` | `preflight/latest.json`、`preflight/latest.md` |
-| 日历 | `tracks` | 各事项的受理方与证据轨道 |
+| 组合 | `cases <目录>` | 多案件状态总览 |
+| 看板 | `dashboard` | `dashboard.html` |
+| 环境 | `doctor` / `doctor --case <目录>` | 依赖、模板、案件完整性诊断 |
+| 轨道 | `tracks` | 各事项的受理方与证据轨道 |
 
 ### 确定性在哪里
 
@@ -274,13 +319,18 @@ python3 -m anxiaobei preflight ~/cases/our-ai --materials ~/cases/our-ai/materia
 anxiaobei/
 ├── SKILL.md                      # skill 主文件：角色、流程、判型、输出标准
 ├── README.md                     # 本文件
+├── pyproject.toml                # Python 包与 anxiaobei 命令入口
 ├── anxiaobei/                    # 零依赖 Python 工作台
-│   ├── cli.py                    # 命令入口：init/set/diagnose/evidence/review/preflight
+│   ├── cli.py                    # 命令入口
 │   ├── case.py                   # 案件目录、单一事实表、任务、下一步
 │   ├── diagnosis.py              # 确定性判型引擎
 │   ├── evidence.py               # 证据台账与主张—证据图谱
 │   ├── review.py                 # 材料解析、一致性审查
-│   └── preflight.py              # 提交前预检
+│   ├── preflight.py              # 提交前预检
+│   ├── portfolio.py              # 多案件总览
+│   ├── dashboard.py              # 自包含 HTML 看板
+│   ├── doctor.py                 # 环境与案件诊断
+│   └── data/                     # wheel 安装用的内置模板副本
 ├── references/
 │   ├── laws/                     # 法规、标准、官方名称、属地联系方式、标识、拟人化
 │   ├── diagnosis/                # 判型决策树、常见场景、服务分型
@@ -293,11 +343,12 @@ anxiaobei/
 ├── scripts/
 │   ├── validate_pack.py          # 校验 31 类覆盖、数量、证据台账、模板、链接
 │   ├── build_packet.py           # 按证据台账组装提交包 + manifest
+│   ├── sync_package_data.py      # 同步模板到包内置数据
 │   └── selfcheck.sh              # 一键跑完结构、台账、链接、语法检查
-├── tests/                        # 判型、证据、审查、预检单元测试
+├── tests/                        # 判型、证据、审查、预检、看板、任务、打包单元测试
 ├── examples/
 │   ├── fictional-ai-news/        # 完整虚构样例：判型、计划、台账、题库、报告、清单
-│   └── self-service-case/        # 带案件工作台产物的自助申报样例
+│   └── self-service-case/        # 带工作台产物和 HTML 看板的自主申报样例
 └── assets/                       # logo
 ```
 
@@ -384,7 +435,7 @@ python3 scripts/build_packet.py \
 
 - 产品：面向企业的 AI 营销内容工具，Web + App；
 - 路径：生成式 AI 登记 + 算法备案 + 标识 + ICP/App 备案；
-- 产物：`case.json`、判型报告、46 项证据台账、10 项主张、材料审查和提交预检；
+- 产物：`case.json`、判型报告、46 项证据台账、10 项主张、材料审查、提交预检和 HTML 看板；
 - 材料中故意保留一处占位符和若干未通过证据，用来演示阻断项。
 
 两个样例演示的都是**材料之间怎么对上**，不是“照抄就能过”。所有公司、编号、数据均为虚构。
@@ -398,6 +449,14 @@ python3 scripts/build_packet.py \
 - 涉及法律定性争议，建议咨询执业律师或属地主管部门。
 - 不提供真实关键词库、身份证号、密钥、未脱敏日志；这些不应进入公开仓库。
 - 不把经验口径写成法律/国标；文档中已尽量标注来源与不确定性。
+
+---
+
+## 产品路线
+
+v2.3 已经补上任务生命周期、多案件总览、HTML 看板和可安装的 Python 包。下一步优先做引导式 intake、证据文件闭环、一键组包复检、案件状态机和规则版本刷新；团队协作、合规日历和本地加密在更后面。
+
+完整优先级、非目标和判断标准见 [ROADMAP.md](ROADMAP.md)。
 
 ---
 

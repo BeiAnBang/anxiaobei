@@ -28,6 +28,12 @@ RISK_CSV = ROOT / "references/templates/risk-taxonomy.csv"
 TEST_CSV = ROOT / "references/templates/test-set.csv"
 EVIDENCE_CSV = ROOT / "references/templates/evidence-index.csv"
 CLAIMS_CSV = ROOT / "references/templates/claims-template.csv"
+PACKAGE_DATA = ROOT / "anxiaobei/data"
+PACKAGE_PAIRS = [
+    (EVIDENCE_CSV, PACKAGE_DATA / "evidence-index.csv"),
+    (CLAIMS_CSV, PACKAGE_DATA / "claims-template.csv"),
+    (ROOT / "references/laws/local-authorities.csv", PACKAGE_DATA / "local-authorities.csv"),
+]
 SOURCES_CSV = ROOT / "references/laws/official-sources.csv"
 CALENDAR_CSV = ROOT / "references/templates/compliance-calendar.csv"
 REGISTER_CSV = ROOT / "references/templates/risk-register.csv"
@@ -321,6 +327,18 @@ def validate_claims() -> None:
     print(f"  · claims-template.csv: {len(rows)} 项主张")
 
 
+def validate_package_data() -> None:
+    for source, packaged in PACKAGE_PAIRS:
+        if not packaged.exists():
+            err(f"包内置数据缺失：{packaged.relative_to(ROOT)}；运行 scripts/sync_package_data.py")
+        elif source.read_bytes() != packaged.read_bytes():
+            err(
+                f"包内置数据与仓库模板不一致：{packaged.relative_to(ROOT)}；"
+                "运行 scripts/sync_package_data.py"
+            )
+    print(f"  · 包内置数据：{len(PACKAGE_PAIRS)} 个文件")
+
+
 def validate_sources() -> None:
     rows = read_csv(SOURCES_CSV, SOURCE_HEADERS, "official-sources.csv")
     seen: set[tuple[str, str]] = set()
@@ -466,6 +484,7 @@ def main() -> int:
     by_code = validate_risks()
     validate_evidence(args.evidence, args.packet)
     validate_claims()
+    validate_package_data()
     validate_sources()
     validate_local_authorities()
     validate_calendar()

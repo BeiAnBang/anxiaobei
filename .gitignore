@@ -5,6 +5,7 @@ node_modules/
 !.env.example
 dist/
 build/
+*.egg-info/
 *.log
 __pycache__/
 .venv/

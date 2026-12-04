@@ -25,6 +25,8 @@ from .constants import (
     REVIEW_DIR,
     SCHEMA_VERSION,
     SECTORS,
+    TASK_PRIORITIES,
+    TASK_STATUSES,
     USER_TYPES,
     YES_NO_UNKNOWN,
 )
@@ -369,13 +371,47 @@ class CaseStore:
             self.save()
         return added
 
+    def add_task(
+        self,
+        title: str,
+        priority: str = "P2",
+        owner: str = "",
+        action: str = "",
+        reason: str = "",
+        source: str = "manual",
+    ) -> dict[str, Any]:
+        title = title.strip()
+        if not title:
+            raise AnxiaobeiError("任务标题不能为空")
+        if priority not in TASK_PRIORITIES:
+            raise AnxiaobeiError(f"任务优先级必须是 {', '.join(TASK_PRIORITIES)} 之一")
+        task = {
+            "id": unique_id("T", [t.get("id", "") for t in self.tasks()]),
+            "key": "",
+            "title": title,
+            "priority": priority,
+            "owner": owner,
+            "source": source,
+            "reason": reason,
+            "action": action,
+            "status": "open",
+            "created_at": now_iso(),
+        }
+        self.data.setdefault("tasks", []).append(task)
+        self.save()
+        return task
+
     def task_done(self, task_id: str, status: str = "done") -> dict[str, Any]:
-        if status not in {"open", "doing", "done", "blocked"}:
-            raise AnxiaobeiError("任务状态必须是 open/doing/done/blocked")
+        if status not in TASK_STATUSES:
+            raise AnxiaobeiError(f"任务状态必须是 {', '.join(TASK_STATUSES)}")
         for task in self.data.get("tasks", []):
             if task.get("id") == task_id or task.get("key") == task_id:
                 task["status"] = status
                 task["updated_at"] = now_iso()
+                if status == "done":
+                    task["completed_at"] = now_iso()
+                else:
+                    task.pop("completed_at", None)
                 self.save()
                 return task
         raise AnxiaobeiError(f"任务不存在：{task_id}")
