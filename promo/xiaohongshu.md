@@ -8,7 +8,7 @@
 
 最近挖到一个挺实在的开源项目：**案小备（anxiaobei）**。
 
-它不是卖课，也不是代申机构，而是一个能装进 Claude Code / OpenCode / Trae 的 **skill**，外加一个零依赖 Python CLI 工作台。
+它不是卖课，也不是代申机构，而是一个能接入支持 skills 的 AI 助手的 **skill**，外加一个零依赖 Python CLI 工作台。
 
 一句话：**把中国 AI 备案拆成自己能跑的流程。**
 
@@ -33,9 +33,7 @@
 
 适合：AI 创业团队、独立开发者、企业法务/合规、做推荐/生成/内容聚合的团队。
 
-安装一句话：
-
-`git clone https://github.com/BeiAnBang/anxiaobei.git ~/.claude/skills/anxiaobei`
+安装：把仓库放进你所用 AI 助手的 skills 目录即可，具体路径以宿主文档为准。
 
 然后直接说“算法备案”“大模型登记”“AI 标识”“安全评估报告”就能触发。
 
@@ -43,4 +41,4 @@
 
 GitHub 搜：**BeiAnBang/anxiaobei**
 
-#AI合规 #算法备案 #大模型备案 #生成式AI备案 #开源项目 #AIAgent #ClaudeCode #独立开发 #创业干货 #案小备
+#AI合规 #算法备案 #大模型备案 #生成式AI备案 #开源项目 #AIAgent #AISkill #独立开发 #创业干货 #案小备

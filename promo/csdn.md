@@ -9,7 +9,7 @@
 - 被属地退回了，怎么逐条补正？
 - 拿到备案号之后，变更、年检、标识、日志怎么管？
 
-案小备（anxiaobei）是一个面向企业**自助申报**的中国 AI 合规 agent。它可以作为 skill 装进 Claude Code、OpenCode、Trae 等支持 skills 的宿主，也自带一个零依赖 Python CLI 工作台。
+案小备（anxiaobei）是一个面向企业**自助申报**的中国 AI 合规 agent。它可以作为一个标准 skill 接入支持 skills 的 AI 助手，也自带一个零依赖 Python CLI 工作台。
 
 项目地址：
 
@@ -27,7 +27,7 @@ intake → 判型 → 证据 → 材料 → 内审 → 组包预检 → 属地�
 
 ![案小备八步申报流程](../assets/diagram-flow.png)
 
-*图：在 Claude Code 里直接对话完成判型、材料与预检*
+*图：在 AI 助手里直接对话完成判型、材料与预检*
 
 它先回答“要不要办、办哪几项”，再往下拆材料、证据和审查动作。材料清单按判型结果生成，不是一份谁都适用的万能清单。
 
@@ -64,18 +64,13 @@ intake → 判型 → 证据 → 材料 → 内审 → 组包预检 → 属地�
 
 ## 安装
 
-Claude Code：
+把整个仓库放进你所用 AI 助手的 skills 目录即可。目录名与路径以宿主文档为准，关键是 `SKILL.md` 位于 skill 根目录：
 
 ```bash
-git clone https://github.com/BeiAnBang/anxiaobei.git ~/.claude/skills/anxiaobei
+git clone https://github.com/BeiAnBang/anxiaobei.git <skills 目录>/anxiaobei
 ```
 
-OpenCode：
-
-```bash
-mkdir -p .opencode/skills
-git clone https://github.com/BeiAnBang/anxiaobei.git .opencode/skills/anxiaobei
-```
+更完整的安装方式，以及零依赖 Python 工具的可选安装，见 README。
 
 装好后直接说触发词即可：**算法备案、大模型备案、大模型登记、生成式AI备案、拟人化互动、AI标识、安全评估报告、备案驳回**。
 
