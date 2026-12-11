@@ -181,6 +181,7 @@ def default_case(project_name: str = "", company: str = "", region: str = "", pr
         "facts": [dict(fact) for fact in DEFAULT_FACTS],
         "diagnosis": {},
         "tasks": [],
+        "timeline": [],
         "notes": [],
     }
 
@@ -213,7 +214,11 @@ class CaseStore:
         self.data.setdefault("facts", [])
         self.data.setdefault("tasks", [])
         self.data.setdefault("notes", [])
+        self.data.setdefault("timeline", [])
         self.data.setdefault("diagnosis", {})
+        # 旧版本曾使用 ready_for_preflight；统一归入内审阶段
+        if self.data.get("status") == "ready_for_preflight":
+            self.data["status"] = "review"
         self.data.setdefault("intake", {})
         self.data["intake"].setdefault("existing", {})
         self.data.setdefault("project", {})
@@ -243,6 +248,11 @@ class CaseStore:
         if dotted not in known_case_paths():
             raise AnxiaobeiError(
                 f"未知字段：{dotted}。用 intake 查看可设置字段，或运行 fact set 维护事实表。"
+            )
+        if dotted == "status":
+            raise AnxiaobeiError(
+                "状态不能直接 set；用 status --set <状态> --reason <原因>，"
+                "以便校验前置条件并写入时间线。"
             )
         try:
             current = self.get(dotted)
@@ -416,24 +426,87 @@ class CaseStore:
                 return task
         raise AnxiaobeiError(f"任务不存在：{task_id}")
 
+    # ---------- 时间线 ----------
+
+    def timeline(self) -> list[dict[str, Any]]:
+        return list(self.data.get("timeline", []))
+
+    def log_event(
+        self,
+        event_type: str,
+        summary: str,
+        *,
+        actor: str = "system",
+        save: bool = True,
+        **extra: Any,
+    ) -> dict[str, Any]:
+        event = {
+            "at": now_iso(),
+            "type": event_type,
+            "summary": summary,
+            "actor": actor,
+        }
+        for key, value in extra.items():
+            if value not in {"", None}:
+                event[key] = value
+        self.data.setdefault("timeline", []).append(event)
+        if save:
+            self.save()
+        return event
+
+    def set_status(
+        self,
+        target: str,
+        *,
+        reason: str = "",
+        actor: str = "user",
+        force: bool = False,
+        automatic: bool = False,
+    ) -> dict[str, Any]:
+        from .lifecycle import set_status
+
+        return set_status(
+            self,
+            target,
+            reason=reason,
+            actor=actor,
+            force=force,
+            automatic=automatic,
+        )
+
     # ---------- 状态 ----------
 
     def evidence_stats(self) -> dict[str, int]:
         path = self.base / EVIDENCE_CSV
         if not path.exists():
-            return {"total": 0, "required": 0, "required_passed": 0, "conditional": 0, "pending": 0}
+            return {
+                "total": 0,
+                "required": 0,
+                "required_passed": 0,
+                "attached": 0,
+                "conditional": 0,
+                "pending": 0,
+            }
         with path.open(newline="", encoding="utf-8-sig") as f:
             rows = list(csv.DictReader(f))
         required = [r for r in rows if (r.get("required") or "").strip() == "必交"]
-        return {
+        stats = {
             "total": len(rows),
             "required": len(required),
             "required_passed": sum(1 for r in required if (r.get("status") or "").strip() == "通过"),
+            "attached": 0,
             "conditional": sum(1 for r in rows if (r.get("required") or "").strip() == "条件"),
             "pending": sum(
                 1 for r in rows if (r.get("status") or "").strip() in {"待准备", "准备中", "待审"}
             ),
         }
+        try:
+            from .attachments import count_attachments
+
+            stats["attached"] = count_attachments(self)
+        except Exception:
+            pass
+        return stats
 
     def claim_stats(self) -> dict[str, int]:
         path = self.base / CLAIMS_CSV
@@ -482,6 +555,8 @@ class CaseStore:
             "company": self.data.get("company", {}).get("name", ""),
             "status": self.data.get("status", "intake"),
             "updated_at": self.data.get("updated_at", ""),
+            "timeline": self.timeline()[-20:],
+            "timeline_count": len(self.timeline()),
             "diagnosis": {
                 **self.diagnosis_summary(),
                 "stale": bool(stale) if diagnosis else None,
@@ -634,6 +709,15 @@ def init_case(
     data["case_id"] = (
         f"case-{slugify(name or company or product or case_dir.name)}-{now_iso()[:10].replace('-', '')}"
     )
+    data["timeline"] = [
+        {
+            "at": data["created_at"],
+            "type": "status",
+            "summary": "创建案件：信息收集",
+            "actor": "system",
+            "to_status": "intake",
+        }
+    ]
     data["facts"] = data.get("facts") or [dict(fact) for fact in DEFAULT_FACTS]
     # 把参数写入事实表，保证单一事实表从一开始就有值
     mappings = {

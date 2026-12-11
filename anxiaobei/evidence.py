@@ -107,8 +107,15 @@ def init_evidence(store: Any, tracks: list[str] | None = None, force: bool = Fal
             claim_rows.append(row)
     write_csv(claims_path, CLAIM_HEADERS, claim_rows)
 
+    store.log_event(
+        "evidence",
+        f"初始化证据台账：{len(rows)} 项证据、{len(claim_rows)} 项主张",
+        actor="system",
+        save=False,
+    )
     if store.data.get("status") in {"diagnosed", "intake", ""}:
-        store.data["status"] = "preparing"
+        store.set_status("preparing", reason="初始化证据台账", actor="system", automatic=True)
+    else:
         store.save()
     return {
         "evidence": len(rows),
@@ -211,6 +218,9 @@ def check_evidence(store: Any) -> dict[str, Any]:
         issues.append(_issue("blocker", "evidence.empty", "证据台账没有数据行"))
     graph = check_claims(store, evidence_rows=rows)
     issues.extend(graph["issues"])
+    from .attachments import attachment_issues
+
+    issues.extend(attachment_issues(store, rows))
     blockers = sum(1 for i in issues if i["severity"] == "blocker")
     warnings = sum(1 for i in issues if i["severity"] == "warning")
     return {

@@ -1,6 +1,6 @@
-# 前沿邮报 · 生成式 AI 服务登记项目计划（虚构示例）
+# 见微资讯 · 生成式 AI 服务登记项目计划（虚构示例）
 project:
-  name: "前沿邮报生成式 AI 服务登记"
+  name: "见微资讯生成式 AI 服务登记"
   company: "杭州见微科技有限公司"
   owner: "林舟（合规负责人）"
   start_date: "2026-09-01"
@@ -11,9 +11,9 @@ project:
   local_contact: "0571-00000000（虚构）"
 
 product:
-  name: "前沿邮报"
+  name: "见微资讯"
   forms: ["web", "app"]
-  urls: ["https://frontier.example.com"]
+  urls: ["https://news.example.com"]
   icp_number: "浙ICP备2026000001号（虚构）"
   description: "公开学术文献与科技新闻聚合，提供个性化排序、中文摘要和问答"
   ai_features: ["文本摘要", "文献问答", "标题生成"]

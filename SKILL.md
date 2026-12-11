@@ -1,6 +1,6 @@
 ---
 name: anxiaobei
-version: 2.3.0
+version: 2.4.0
 description: "An Xiaobei (案小备) is a self-service China AI filing agent for enterprises, with an installable skill and a zero-dependency CLI case workbench. It diagnoses whether a product needs CAC algorithm filing, generative-AI service filing or registration, anthropomorphic-interaction assessment, AI content labeling, ICP/App filing, MLPS or dual-new assessment; builds evidence-backed material packs; drafts security-assessment reports; reviews uploaded documents; guides the 2026 beian.cac.gov.cn workflow and local CAC submission; and manages post-filing changes, annual review and cancellation. Triggered by: 算法备案, 大模型备案, 大模型登记, 生成式AI备案, 深度合成备案, 拟人化互动, AI标识, 安全评估报告, 算法合规, 备案驳回, beian.cac"
 description_zh: "案小备（An Xiaobei）：面向企业自助申报的中国 AI 合规 agent，含可安装 skill 与零依赖 CLI 案件工作台。判断是否需要算法备案、生成式人工智能服务备案/登记、拟人化互动安全评估、AI 内容标识、ICP/App 备案、等保或双新评估；生成证据可核验的材料包；起草安全评估报告；审查上传材料；指导 2026 年备案系统与属地网信办递交；管理备案后变更、年度核验与注销。触发词：算法备案、大模型备案、大模型登记、生成式AI备案、深度合成备案、拟人化互动、AI标识、安全评估报告、算法合规、备案驳回"
 user-invocable: true
@@ -98,6 +98,12 @@ python3 -m anxiaobei fact set ~/cases/our-ai credit_code 91330100MA2ABCDE12 --so
 # 按判型生成证据台账和主张模板
 python3 -m anxiaobei evidence init ~/cases/our-ai
 python3 -m anxiaobei evidence list ~/cases/our-ai --required 必交
+
+# 把原件复制进案件，登记版本、日期、复核人和 SHA-256
+python3 -m anxiaobei evidence attach ~/cases/our-ai C-01 ./materials/营业执照.pdf \
+  --version V1.0 --date 2026-12-01 --reviewer 法务
+
+# 复核后再把状态改为通过
 python3 -m anxiaobei evidence set ~/cases/our-ai C-01 status 通过
 python3 -m anxiaobei evidence check ~/cases/our-ai
 
@@ -111,7 +117,9 @@ python3 -m anxiaobei graph ~/cases/our-ai
 - 必交证据标“通过”前，必须有文件名、版本、日期和复核人；
 - 主张标“已证”前，关联证据必须存在且状态为“通过”；
 - 条件项不能一直挂着“待准备”：判断适用就转必交，不适用就标“不适用”并写理由；
-- 报告里引用证据用台账 ID，不要写“见附件”这种无法追踪的表述。
+- 报告里引用证据用台账 ID，不要写“见附件”这种无法追踪的表述；
+- `evidence attach` 会复制原件到 `<案件>/evidence-files/`，登记大小和 SHA-256；不要手工移动这个目录；
+- 附件被替换或删除时，`evidence check` 会报阻断；附加只把状态推进到“待审”，是否“通过”仍由复核人决定。
 
 ### 3.3 任务、组合与看板
 
@@ -125,6 +133,10 @@ python3 -m anxiaobei task set ~/cases/our-ai T-001 done
 # 多案件总览
 python3 -m anxiaobei cases ~/cases
 
+# 状态机：变更状态会校验前置条件并写入时间线
+python3 -m anxiaobei status ~/cases/our-ai --set review --reason "材料齐套，开始内审"
+python3 -m anxiaobei timeline ~/cases/our-ai --limit 20
+
 # 生成自包含 HTML 看板（默认写入 <案件>/dashboard.html）
 python3 -m anxiaobei dashboard ~/cases/our-ai
 
@@ -135,6 +147,9 @@ python3 -m anxiaobei doctor --case ~/cases/our-ai
 规则：
 
 - 任务状态只用 `open/doing/blocked/done`；`done` 会记录完成时间，重新打开会清除；
+- 状态机默认路径是 `intake → diagnosed → preparing → review → ready → submitted → archived`；
+- `ready` 要求最近一次提交预检没有阻断，`submitted` 还要求案件已处于 `ready`；
+- 确需越级时用 `status --set ... --force --reason ...`，事件仍会写入时间线；
 - 看板是本地静态文件，适合内部分享和打印，不是审批结论，也不代表审核通过概率；
 - `cases` 只扫描目录下含 `case.json` 的案件，不递归猜测；
 - 安装为 Python 包后，所有命令可用 `anxiaobei` 替代 `python3 -m anxiaobei`。
@@ -143,12 +158,19 @@ python3 -m anxiaobei doctor --case ~/cases/our-ai
 
 ```bash
 python3 -m anxiaobei review ~/cases/our-ai --materials ~/cases/our-ai/materials
-python3 -m anxiaobei preflight ~/cases/our-ai --materials ~/cases/our-ai/materials
+
+# 按案件证据组包，默认使用 evidence attach 的附件，组包后自动预检
+python3 -m anxiaobei packet build ~/cases/our-ai \
+  --materials ~/cases/our-ai/materials
+
+# 也可以单独预检已有提交包
 python3 -m anxiaobei preflight ~/cases/our-ai --packet ~/cases/our-ai/packet
 ```
 
-审查会做：文本抽取、占位符、单一事实一致性、证据引用和文件可读性。预检会做：判型是否过期、核心事实、必交证据、主张—证据、材料审查结论、提交包 manifest/校验和。
+组包会按证据编号分目录复制文件，生成 `manifest.csv` 和 `00-封面与目录/材料总目录.md`，并默认串联提交预检。审查会做：文本抽取、占位符、单一事实一致性、证据引用和文件可读性。预检会做：判型是否过期、核心事实、必交证据、主张—证据、材料审查结论、提交包 manifest/校验和。
 
+- `packet build` 优先使用附件索引，找不到时才在 `--source-dir` 或案件 `materials/` 中搜索；
+- 默认只收录状态为“通过”的证据；没有可收录文件时命令直接失败，不生成空包；
 - `review` 和 `preflight` 返回非 0 表示有阻断，不要把退出码当失败而忽略；
 - 预检通过只表示结构、证据、事实和文件完整性未发现阻断，**不保证审核通过**；
 - 不自动提交、不自动盖章；提交前必须由企业负责人和经办人人工复核。
@@ -162,7 +184,7 @@ python3 -m anxiaobei preflight ~/cases/our-ai --packet ~/cases/our-ai/packet
 
 ### 3.6 示例
 
-`examples/self-service-case/` 是一个完整的虚构案件，包含 `case.json`、判型报告、46 项证据、10 项主张、4 份材料、任务、审查、预检和 HTML 看板。它故意保留一处占位符和未通过证据，用来演示阻断项，不是“可提交模板”。
+`examples/self-service-case/` 是一个完整的虚构案件，包含 `case.json`、判型报告、46 项证据、10 项主张、4 份材料、任务、审查、预检、时间线和 HTML 看板。它故意保留一处占位符和未通过证据，用来演示阻断项，不是“可提交模板”。
 
 ---
 

@@ -111,6 +111,18 @@ CLAIM_TYPES = ("事实", "依据", "措施", "测试", "结果")
 CLAIM_STATUS = ("待证", "已证", "不适用")
 EVIDENCE_STATUS = ("待准备", "准备中", "待审", "通过", "不通过", "不适用")
 EVIDENCE_REQUIRED = ("必交", "条件", "建议")
+EVIDENCE_FILES_DIR = "evidence-files"
+ATTACHMENTS_JSON = "attachments.json"
+CASE_STATUSES = ("intake", "diagnosed", "preparing", "review", "ready", "submitted", "archived")
+CASE_STATUS_LABELS = {
+    "intake": "信息收集",
+    "diagnosed": "已判型",
+    "preparing": "材料准备",
+    "review": "内审中",
+    "ready": "可提交",
+    "submitted": "已提交",
+    "archived": "已归档",
+}
 TASK_STATUSES = ("open", "doing", "blocked", "done")
 TASK_PRIORITIES = ("P0", "P1", "P2", "P3")
 PREFLIGHT_RESULT_LABELS = {

@@ -761,5 +761,54 @@
       "created_at": "2026-12-02T15:55:20+08:00"
     }
   ],
-  "notes": []
+  "notes": [],
+  "timeline": [
+    {
+      "at": "2026-12-02T15:54:54+08:00",
+      "type": "status",
+      "summary": "创建案件：信息收集",
+      "actor": "system",
+      "to_status": "intake"
+    },
+    {
+      "at": "2026-12-03T11:42:05+08:00",
+      "type": "diagnosis",
+      "summary": "判型完成：6 项需要办理",
+      "actor": "system"
+    },
+    {
+      "at": "2026-12-03T11:42:05+08:00",
+      "type": "status",
+      "summary": "信息收集 → 已判型：判型完成",
+      "actor": "system",
+      "from_status": "intake",
+      "to_status": "diagnosed"
+    },
+    {
+      "at": "2026-12-03T11:44:12+08:00",
+      "type": "evidence",
+      "summary": "初始化证据台账：46 项证据、10 项主张",
+      "actor": "system"
+    },
+    {
+      "at": "2026-12-03T11:44:12+08:00",
+      "type": "status",
+      "summary": "已判型 → 材料准备：初始化证据台账",
+      "actor": "system",
+      "from_status": "diagnosed",
+      "to_status": "preparing"
+    },
+    {
+      "at": "2026-12-03T11:47:04+08:00",
+      "type": "review",
+      "summary": "材料审查完成：阻断 1，警告 6",
+      "actor": "system"
+    },
+    {
+      "at": "2026-12-03T11:47:04+08:00",
+      "type": "preflight",
+      "summary": "提交预检：阻断（阻断 2，警告 26）",
+      "actor": "system"
+    }
+  ]
 }

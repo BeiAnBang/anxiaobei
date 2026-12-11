@@ -1,6 +1,6 @@
 # 案小备 · An Xiaobei
 
-<p align="center"><img src="assets/logo-horizontal.svg" width="380" alt="备案邦 · 案小备"></p>
+<p align="center"><img src="assets/logo-anxiaobei-horizontal.svg" width="420" alt="案小备 · An Xiaobei"></p>
 
 <p align="center">
   <strong>面向企业自助申报的中国 AI 合规 agent</strong><br>
@@ -14,13 +14,15 @@
 
 **In one line: anxiaobei is a self-service filing agent for China AI compliance.**
 
-案小备是**面向企业自助申报**的中国 AI 合规 agent，不是一份“法规汇编”，也不是代申机构。它把一次申报拆成可执行、可跟踪的案件：
+案小备是**面向企业自助申报**的中国 AI 合规 agent。它把一次申报拆成可执行、可跟踪的案件：
 
 ```text
 intake → 判型 → 证据 → 材料 → 内审 → 组包预检 → 属地提交 → 备案后
 ```
 
-它回答的不是“备案是什么”，而是：
+<p align="center"><img src="assets/diagram-flow.png" alt="案小备：免费开源的中国 AI 备案自助 Skill" width="920"></p>
+
+它直接回答下面这些问题：
 
 - 我们这个产品**到底要不要办**？办哪几项？
 - 要交哪些材料？每份材料**证明什么、谁来写、审核怎么验**？
@@ -202,10 +204,14 @@ python3 -m anxiaobei diagnose ~/cases/our-ai
 # 4. 建证据台账和主张—证据图谱
 python3 -m anxiaobei evidence init ~/cases/our-ai
 
-# 5. 填事实、审材料、做提交预检
+# 5. 把证据原件复制进案件，登记版本、日期、复核人和 SHA-256
+python3 -m anxiaobei evidence attach ~/cases/our-ai C-01 ./materials/营业执照.pdf \
+  --version V1.0 --date 2026-12-01 --reviewer 法务
+
+# 6. 填事实、审材料、组包并自动预检
 python3 -m anxiaobei fact set ~/cases/our-ai credit_code 91330100MA2ABCDE12
 python3 -m anxiaobei review ~/cases/our-ai --materials ~/cases/our-ai/materials
-python3 -m anxiaobei preflight ~/cases/our-ai --materials ~/cases/our-ai/materials
+python3 -m anxiaobei packet build ~/cases/our-ai --materials ~/cases/our-ai/materials
 ```
 
 每条命令都可以加 `--json`，方便接入内部工单系统或 CI。
@@ -217,6 +223,10 @@ python3 -m anxiaobei preflight ~/cases/our-ai --materials ~/cases/our-ai/materia
 python3 -m anxiaobei task list ~/cases/our-ai
 python3 -m anxiaobei task set ~/cases/our-ai T-001 doing
 python3 -m anxiaobei task set ~/cases/our-ai T-001 done
+
+# 状态机：变更状态会校验前置条件并写入时间线
+python3 -m anxiaobei status ~/cases/our-ai --set review --reason "材料齐套，开始内审"
+python3 -m anxiaobei timeline ~/cases/our-ai --limit 20
 
 # 一次查看一个目录下的所有案件
 python3 -m anxiaobei cases ~/cases
@@ -230,19 +240,22 @@ python3 -m anxiaobei doctor --case ~/cases/our-ai
 
 看板输出到 `<案件>/dashboard.html`，不依赖网络或外部 JS，适合发给负责人、打印归档或作为周会材料。它只展示案件现状，不会自动提交或改变判型。
 
+状态机的默认路径是 `intake → diagnosed → preparing → review → ready → submitted → archived`。`ready` 要求最近一次提交预检没有阻断；`submitted` 还要求案件已处于 `ready`。确需越级时必须同时写 `--force` 和 `--reason`，事件仍会留在时间线里，方便审计。
+
 ![案小备案件看板](assets/dashboard-preview.png)
 
 ### 命令地图
 
 | 阶段 | 命令 | 产出 |
 |---|---|---|
-| 案件 | `init` / `set` / `status` / `next` / `show` | `case.json`、案件摘要、下一步动作 |
+| 案件 | `init` / `set` / `status` / `timeline` / `next` / `show` | `case.json`、状态机、时间线、下一步动作 |
 | 判型 | `intake` / `diagnose` | `diagnosis.json`、`diagnosis.md`、任务清单 |
 | 任务 | `task list` / `add` / `set` | 任务状态、完成时间、自定义任务 |
 | 事实 | `fact list` / `fact set` / `fact delete` | 单一事实表（同步主体/产品/模型字段） |
-| 证据 | `evidence init` / `list` / `set` / `check` | `evidence.csv`、自检结果 |
+| 证据 | `evidence init` / `list` / `set` / `attach` / `check` | `evidence.csv`、附件索引、SHA-256、自检结果 |
 | 主张 | `claim add` / `list` / `set` / `prove` / `check` | `claims.csv`、`evidence-graph.md` |
 | 审查 | `review --materials <目录>` | `review/latest.json`、`review/latest.md` |
+| 组包 | `packet build` | `packet/manifest.csv`、分目录材料、自动预检 |
 | 预检 | `preflight --packet <目录>` / `--materials <目录>` | `preflight/latest.json`、`preflight/latest.md` |
 | 组合 | `cases <目录>` | 多案件状态总览 |
 | 看板 | `dashboard` | `dashboard.html` |
@@ -349,7 +362,7 @@ anxiaobei/
 ├── examples/
 │   ├── fictional-ai-news/        # 完整虚构样例：判型、计划、台账、题库、报告、清单
 │   └── self-service-case/        # 带工作台产物和 HTML 看板的自主申报样例
-└── assets/                       # logo
+└── assets/                       # 品牌资产、机制示意图与看板预览
 ```
 
 ### 重点文档
@@ -405,6 +418,22 @@ python3 -m unittest discover -s tests
 
 ### 组装提交包
 
+优先用案件工作台：它读取具体案件的 `evidence.csv`，优先使用 `evidence attach` 登记的附件，组包后自动跑提交预检。
+
+```bash
+python3 -m anxiaobei packet build ~/cases/our-ai \
+  --materials ~/cases/our-ai/materials \
+  --strict
+
+# 只看计划，不复制文件
+python3 -m anxiaobei packet build ~/cases/our-ai --dry-run
+
+# 只组包，不自动预检
+python3 -m anxiaobei packet build ~/cases/our-ai --no-preflight
+```
+
+不安装 CLI 时，仍可直接用仓库脚本处理任意台账：
+
 ```bash
 python3 scripts/build_packet.py \
   --evidence references/templates/evidence-index.csv \
@@ -417,9 +446,10 @@ python3 scripts/build_packet.py \
 
 - 按 `C/A/G/R/L/P/S` 分目录的提交包；
 - `manifest.csv`：编号、版本、SHA-256、路径；
-- `00-封面与目录/材料总目录.md`。
+- `00-封面与目录/材料总目录.md`；
+- 自动生成的 `preflight/latest.json` 和 `preflight/latest.md`。
 
-> 脚本只做结构/数量校验，不替代人工合规审查。
+> 组包和预检只做结构、证据和文件完整性校验，不替代人工合规审查；没有可收录文件时命令会直接失败，避免生成空包。
 
 ---
 
@@ -454,7 +484,7 @@ python3 scripts/build_packet.py \
 
 ## 产品路线
 
-v2.3 已经补上任务生命周期、多案件总览、HTML 看板和可安装的 Python 包。下一步优先做引导式 intake、证据文件闭环、一键组包复检、案件状态机和规则版本刷新；团队协作、合规日历和本地加密在更后面。
+v2.4 已经补上证据文件闭环（`evidence attach` + SHA-256）、一键组包与自动预检（`packet build`）、案件状态机和可审计时间线。下一步优先做引导式 intake、规则版本刷新和组包版本差异；团队协作、合规日历和本地加密在更后面。
 
 完整优先级、非目标和判断标准见 [ROADMAP.md](ROADMAP.md)。
 
@@ -462,18 +492,48 @@ v2.3 已经补上任务生命周期、多案件总览、HTML 看板和可安装�
 
 ## 参与
 
-欢迎提 PR / Issue，尤其是：
+法规、属地口径、系统入口和材料要求一直在变，仓库里的内容也需要跟着更新。
 
-- 法规、国标、官方模板更新；
-- 属地材料清单与提交方式变化；
-- 匿名化的真实申报经历、补正意见；
-- 文档中的错误、过期链接、前后矛盾。
+不用会写代码。办过哪条线、卡在哪一步、属地让补什么、哪个链接打不开，随手开个 Issue 写几句就行，后面的人能少踩一个坑。愿意直接改文档或代码，也欢迎 PR；案例适合沉淀的话，可以一起整理成 `examples/` 下的匿名样例。
 
-提交前请跑：
+常收到的问题大概是这几类：
+
+- 你实际办过的备案或登记，时间线和补正过程；
+- 文档里的错别字、过期链接、前后矛盾；
+- 新规、新国标、属地材料清单或系统入口变化；
+- 功能建议和 Bug。
+
+写 Issue 时带上这几项就够了：
+
+1. 办的是哪条线（算法备案 / 生成式 AI 备案 / 登记 / 拟人化评估 / AI 标识）；
+2. 产品形态与模型来源；
+3. 属地与时间；
+4. 遇到的问题、退回意见或希望补充的内容；
+5. 哪些信息需要脱敏。
+
+> 营业执照、身份证、合同、日志、未公开的审核意见这些别往仓库里放。案例先脱敏，或者只讲流程和问题。
+
+Issue 入口：<https://github.com/BeiAnBang/anxiaobei/issues>
+
+提交 PR 前请跑：
 
 ```bash
 python3 scripts/validate_pack.py --links
 ```
+
+---
+
+## 品牌资产
+
+README 用的是横版主标。做封面、机制示意图或深色背景时，可以按场景选字标；PNG 为高清尺寸，字标带透明底，方便直接叠到海报和示意图上。
+
+| 文件 | 说明 | 适用场景 |
+|---|---|---|
+| [横版主标 SVG](assets/logo-anxiaobei-horizontal.svg) / [PNG](assets/logo-anxiaobei-horizontal.png) | 深青底白字，2400×1200 | README、文章头图、封面 |
+| [深青字标 SVG](assets/logo-anxiaobei-wordmark-dark.svg) / [PNG](assets/logo-anxiaobei-wordmark-dark.png) | 透明底，2400×803 | 浅色背景、机制示意图、PPT |
+| [白色字标 SVG](assets/logo-anxiaobei-wordmark-white.svg) / [PNG](assets/logo-anxiaobei-wordmark-white.png) | 透明底，2400×803 | 深色背景、视频角标、封面 |
+| [工作台横版](assets/diagram-flow.png) | 2400×1200，浅色对话 | CSDN、公众号、README |
+| [工作台竖版](assets/diagram-flow-xiaohongshu.png) | 1080×1440，深青对话 | 小红书封面、图文内页 |
 
 ---
 

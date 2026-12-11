@@ -13,7 +13,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| `case.json` | 案件状态、主体/产品/模型、判型输入、11 项单一事实、任务 |
+| `case.json` | 案件状态、主体/产品/模型、判型输入、11 项单一事实、任务、时间线 |
 | `diagnosis.md` / `diagnosis.json` | 确定性判型报告，含法条依据、置信度、待确认项 |
 | `evidence.csv` | 按判型自动生成的 46 项证据台账 |
 | `claims.csv` | 10 项主张—证据图谱 |
@@ -28,6 +28,7 @@
 
 ```bash
 python3 -m anxiaobei status examples/self-service-case
+python3 -m anxiaobei timeline examples/self-service-case
 python3 -m anxiaobei next examples/self-service-case
 python3 -m anxiaobei evidence check examples/self-service-case
 python3 -m anxiaobei task list examples/self-service-case

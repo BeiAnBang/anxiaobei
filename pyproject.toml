@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anxiaobei"
-version = "2.3.0"
+version = "2.4.0"
 description = "面向企业自助申报的中国 AI 合规案件工作台"
 readme = "README.md"
 requires-python = ">=3.10"

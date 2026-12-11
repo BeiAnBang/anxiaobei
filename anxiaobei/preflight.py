@@ -466,8 +466,6 @@ def preflight(store: Any, packet: Path | None = None, materials: Path | None = N
     warnings = sum(1 for i in issues if i["severity"] == "warning")
     infos = sum(1 for i in issues if i["severity"] == "info")
     result = "blocked" if blockers else ("ready_with_warnings" if warnings else "ready")
-    store.data["status"] = "ready" if result == "ready" else ("preparing" if blockers else "ready")
-    store.save()
     return {
         "generated_at": now_iso(),
         "case_id": store.data.get("case_id", ""),

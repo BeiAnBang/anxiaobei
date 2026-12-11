@@ -930,12 +930,21 @@ def _tasks_from_result(result: dict[str, Any]) -> list[dict[str, Any]]:
 def apply_diagnosis(store: Any) -> dict[str, Any]:
     result = diagnose(store.data)
     store.data["diagnosis"] = result
-    if store.data.get("status") in {"intake", ""}:
-        store.data["status"] = "diagnosed"
     store.save()
     save_json(store.base / DIAGNOSIS_JSON, result)
     (store.base / DIAGNOSIS_MD).write_text(
         render_markdown(result, store.data), encoding="utf-8"
     )
     store.add_tasks(_tasks_from_result(result))
+    required = (result.get("summary") or {}).get("required", 0)
+    store.log_event(
+        "diagnosis",
+        f"判型完成：{required} 项需要办理",
+        actor="system",
+        save=False,
+    )
+    if store.data.get("status") in {"intake", ""}:
+        store.set_status("diagnosed", reason="判型完成", actor="system", automatic=True)
+    else:
+        store.save()
     return result

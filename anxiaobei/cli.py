@@ -9,11 +9,15 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
+from .attachments import attach_file, load_attachments
 from .case import CaseStore, init_case
 from .constants import (
+    CASE_STATUSES,
+    CASE_STATUS_LABELS,
     CLAIM_STATUS,
     EVIDENCE_CSV,
     EVIDENCE_STATUS,
+    PREFLIGHT_RESULT_LABELS,
     QUESTIONS,
     TASK_PRIORITIES,
     TASK_STATUSES,
@@ -35,6 +39,8 @@ from .evidence import (
     set_evidence,
     write_graph,
 )
+from .lifecycle import status_label
+from .packet import build_packet, case_evidence_path, default_output, default_source_dir
 from .portfolio import collect_cases, render_cases
 from .preflight import preflight, render_preflight, write_preflight
 from .review import render_review, review_materials, write_review
@@ -123,12 +129,12 @@ def _render_status(summary: dict[str, Any]) -> str:
         f"# 案件状态：{summary['project'] or summary['case_id']}",
         "",
         f"- 主体：{summary['company'] or '—'}",
-        f"- 状态：{summary['status']}",
+        f"- 状态：{status_label(summary['status'])}（{summary['status']}）",
         f"- 更新时间：{summary['updated_at']}",
         f"- 判型：{'已生成' if d['has_diagnosis'] else '未生成'}"
         + (f"（已过期：{d['generated_at']}）" if d.get("stale") else ""),
         f"- 事实表：{summary['facts']['filled']}/{summary['facts']['total']} 已填；核心缺失：{', '.join(summary['facts']['missing_core']) or '无'}",
-        f"- 证据：{ev['required_passed']}/{ev['required']} 必交通过；{ev['total']} 项总数",
+        f"- 证据：{ev['required_passed']}/{ev['required']} 必交通过；{ev['total']} 项总数；已附加 {ev.get('attached', 0)} 项",
         f"- 主张：{claims['proved']}/{claims['total']} 已证；{claims['pending']} 待证",
         f"- 材料审查：{'已运行' if summary['review']['ran'] else '未运行'}；阻断 {summary['review']['blockers']}，警告 {summary['review']['warnings']}",
         f"- 提交预检：{'已运行' if summary['preflight']['ran'] else '未运行'}；{summary['preflight']['result'] or '—'}",
@@ -147,6 +153,13 @@ def _render_status(summary: dict[str, Any]) -> str:
         lines.append("**待确认/受阻**：")
         for item in d["unknown"]:
             lines.append(f"- {item}")
+    timeline = summary.get("timeline") or []
+    if timeline:
+        lines.extend(["", "## 最近事件", ""])
+        for event in timeline[-6:]:
+            lines.append(
+                f"- {event.get('at', '')[:16].replace('T', ' ')} · {event.get('summary', '')}"
+            )
     lines.extend(["", "## 下一步", ""])
     actions = summary.get("next_actions") or []
     if not actions:
@@ -159,12 +172,50 @@ def _render_status(summary: dict[str, Any]) -> str:
 
 def cmd_status(args: argparse.Namespace) -> int:
     store = _load(args.path)
+    if args.set:
+        event = store.set_status(
+            args.set,
+            reason=args.reason,
+            actor="user",
+            force=args.force,
+        )
+        summary = store.status()
+        if args.json:
+            _print_json({"event": event, "status": summary})
+        else:
+            prefix = "状态已更新" if event.get("changed") else "状态未变化"
+            print(f"{prefix}：{event.get('summary', args.set)}")
+            print(f"当前状态：{status_label(summary['status'])}（{summary['status']}）")
+        return 0
     summary = store.status()
     summary["next_actions"] = store.next_actions()[:10]
     if args.json:
         _print_json(summary)
     else:
         print(_render_status(summary))
+    return 0
+
+
+def cmd_timeline(args: argparse.Namespace) -> int:
+    store = _load(args.path)
+    events = store.timeline()
+    if args.limit:
+        events = events[-args.limit:]
+    if args.json:
+        _print_json({"case_id": store.data.get("case_id", ""), "events": events})
+        return 0
+    print(f"# 案件时间线：{store.data.get('project', {}).get('name', store.data.get('case_id'))}")
+    print()
+    if not events:
+        print("暂无事件。")
+        return 0
+    print("| 时间 | 类型 | 事件 | 操作人 |")
+    print("|---|---|---|---|")
+    for event in events:
+        print(
+            f"| {event.get('at', '')[:16].replace('T', ' ')} | {event.get('type', '')} | "
+            f"{event.get('summary', '')} | {event.get('actor', '')} |"
+        )
     return 0
 
 
@@ -262,6 +313,29 @@ def cmd_evidence_init(args: argparse.Namespace) -> int:
         print(f"已初始化证据台账：{result['evidence']} 项")
         print(f"已初始化主张台账：{result['claims']} 项")
         print(f"证据轨道：{', '.join(result['tracks'])}")
+        print(f"下一步：python3 -m anxiaobei evidence check {store.base}")
+    return 0
+
+
+def cmd_evidence_attach(args: argparse.Namespace) -> int:
+    store = _load(args.path)
+    result = attach_file(
+        store,
+        args.evidence_id,
+        Path(args.file),
+        version=args.version,
+        date=args.date,
+        reviewer=args.reviewer,
+        status=args.status or "",
+        force=args.force,
+    )
+    if args.json:
+        _print_json(result)
+    else:
+        print(f"已附加证据：{result['evidence_id']} -> {result['path']}")
+        print(f"  状态：{result['status']}；SHA-256：{result['sha256'][:16]}…")
+        if not result["version"] or not result["date"]:
+            print("  提示：补全版本和日期后再标记通过。")
         print(f"下一步：python3 -m anxiaobei evidence check {store.base}")
     return 0
 
@@ -394,13 +468,32 @@ def cmd_graph(args: argparse.Namespace) -> int:
     return 0
 
 
+def _record_review(store: CaseStore, result: dict[str, Any]) -> None:
+    summary = result["summary"]
+    label = f"材料审查完成：阻断 {summary['blockers']}，警告 {summary['warnings']}"
+    store.log_event("review", label, actor="system")
+    target = "preparing" if summary["blockers"] else "review"
+    store.set_status(target, reason=label, actor="system", automatic=True)
+
+
+def _record_preflight(store: CaseStore, result: dict[str, Any]) -> None:
+    summary = result["summary"]
+    label = PREFLIGHT_RESULT_LABELS.get(result["result"], result["result"])
+    store.log_event(
+        "preflight",
+        f"提交预检：{label}（阻断 {summary['blockers']}，警告 {summary['warnings']}）",
+        actor="system",
+    )
+    target = "preparing" if result["result"] == "blocked" else "ready"
+    store.set_status(target, reason=f"提交预检：{label}", actor="system", automatic=True)
+
+
 def cmd_review(args: argparse.Namespace) -> int:
     store = _load(args.path)
     result = review_materials(store, Path(args.materials))
     if not args.no_write:
         write_review(store, result)
-        store.data["status"] = "ready_for_preflight" if result["summary"]["blockers"] == 0 else "preparing"
-        store.save()
+        _record_review(store, result)
     if args.json:
         _print_json(result)
     else:
@@ -417,6 +510,7 @@ def cmd_preflight(args: argparse.Namespace) -> int:
     result = preflight(store, packet=packet, materials=materials)
     if not args.no_write:
         write_preflight(store, result)
+        _record_preflight(store, result)
     if args.json:
         _print_json(result)
     else:
@@ -424,6 +518,64 @@ def cmd_preflight(args: argparse.Namespace) -> int:
         if not args.no_write:
             print(f"\n已写入：{store.base / 'preflight/latest.md'}")
     return 1 if result["summary"]["blockers"] else 0
+
+
+def cmd_packet(args: argparse.Namespace) -> int:
+    store = _load(args.path)
+    if args.action != "build":
+        raise AnxiaobeiError(f"未知组包操作：{args.action}")
+    source_dir = Path(args.source_dir) if args.source_dir else default_source_dir(store)
+    output = Path(args.output) if args.output else default_output(store)
+    include_status = ensure_list(args.include_status) or ["通过"]
+    result = build_packet(
+        case_evidence_path(store),
+        source_dir,
+        output,
+        case_base=store.base,
+        attachments=load_attachments(store),
+        include_status=include_status,
+        strict=args.strict,
+        force=args.force,
+        dry_run=args.dry_run,
+    )
+    preflight_result = None
+    if not result["errors"] and not args.dry_run:
+        store.log_event(
+            "packet",
+            f"组包完成：{result['files']} 个文件 -> {output.name}",
+            actor="user",
+        )
+        if not args.no_preflight:
+            materials = Path(args.materials) if args.materials else None
+            preflight_result = preflight(store, packet=output, materials=materials)
+            write_preflight(store, preflight_result)
+            _record_preflight(store, preflight_result)
+
+    if args.json:
+        _print_json({"packet": result, "preflight": preflight_result})
+    else:
+        for warning in result["warnings"]:
+            print(f"警告：{warning}")
+        if result["errors"]:
+            print("组包失败：")
+            for error in result["errors"]:
+                print(f"  ✗ {error}")
+        else:
+            if args.dry_run:
+                print(f"组包计划：{result['files']} 个文件 -> {output}")
+            else:
+                print(f"已组包：{result['files']} 个文件 -> {output}")
+                print(f"manifest：{result['manifest']}")
+            for item in result["planned"]:
+                print(f"  {Path(item['source']).name} -> {item['packet_path']}")
+            if preflight_result:
+                print()
+                print(render_preflight(preflight_result))
+    if result["errors"]:
+        return 1
+    if preflight_result and preflight_result["summary"]["blockers"]:
+        return 1
+    return 0
 
 
 def cmd_fact(args: argparse.Namespace) -> int:
@@ -588,10 +740,19 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_set)
 
-    p = sub.add_parser("status", help="查看案件状态")
+    p = sub.add_parser("status", help="查看或变更案件状态")
     p.add_argument("path")
+    p.add_argument("--set", choices=CASE_STATUSES, help="切换状态；ready/submitted 需要最近预检")
+    p.add_argument("--reason", default="", help="状态变更原因；force 时必填")
+    p.add_argument("--force", action="store_true", help="越级变更状态；必须同时提供 --reason")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_status)
+
+    p = sub.add_parser("timeline", help="查看案件时间线")
+    p.add_argument("path")
+    p.add_argument("--limit", type=int, default=20, help="最近 N 条，默认 20")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=cmd_timeline)
 
     p = sub.add_parser("next", help="查看下一步动作")
     p.add_argument("path")
@@ -693,6 +854,32 @@ def build_parser() -> argparse.ArgumentParser:
     q.add_argument("path")
     q.add_argument("--json", action="store_true")
     q.set_defaults(func=cmd_evidence_check)
+    q = ev_sub.add_parser("attach", help="把证据原件复制进案件并登记 SHA-256")
+    q.add_argument("path")
+    q.add_argument("evidence_id")
+    q.add_argument("file", help="源文件路径")
+    q.add_argument("--version", default="", help="版本，如 V1.0")
+    q.add_argument("--date", default="", help="材料日期，如 2026-12-01")
+    q.add_argument("--reviewer", default="", help="复核人")
+    q.add_argument("--status", choices=EVIDENCE_STATUS, help="同时设置证据状态")
+    q.add_argument("--force", action="store_true", help="同名附件内容不同时覆盖")
+    q.add_argument("--json", action="store_true")
+    q.set_defaults(func=cmd_evidence_attach)
+
+    p = sub.add_parser("packet", help="按证据台账组装提交包")
+    pk_sub = p.add_subparsers(dest="action", required=True)
+    q = pk_sub.add_parser("build", help="组包并默认运行提交预检")
+    q.add_argument("path")
+    q.add_argument("--source-dir", help="未登记附件的材料搜索目录；默认案件 materials/")
+    q.add_argument("--output", help="输出目录；默认案件 packet/")
+    q.add_argument("--include-status", default="通过", help="收录状态，逗号分隔，默认“通过”")
+    q.add_argument("--materials", help="组包后预检时重新审查的材料目录")
+    q.add_argument("--strict", action="store_true", help="必交项未通过时失败")
+    q.add_argument("--force", action="store_true", help="输出目录非空时仍继续")
+    q.add_argument("--dry-run", action="store_true", help="只打印计划，不复制")
+    q.add_argument("--no-preflight", action="store_true", help="组包后不自动预检")
+    q.add_argument("--json", action="store_true")
+    q.set_defaults(func=cmd_packet)
 
     p = sub.add_parser("claim", help="主张—证据图谱")
     cl_sub = p.add_subparsers(dest="action", required=True)

@@ -162,6 +162,23 @@ def _issue_rows(issues: list[dict[str, Any]], limit: int = 12) -> tuple[str, int
     return "\n".join(rows), max(0, len(issues) - limit)
 
 
+def _timeline_rows(events: list[dict[str, Any]], limit: int = 10) -> str:
+    if not events:
+        return '<tr><td colspan="3" class="empty">暂无事件。</td></tr>'
+    rows = []
+    for event in events[-limit:]:
+        at = (event.get("at") or "")[:16].replace("T", " ")
+        rows.append(
+            "<tr>"
+            f"<td class=\"mono small\">{_e(at)}</td>"
+            f"<td>{_e(event.get('type', ''))}</td>"
+            f"<td>{_e(event.get('summary', ''))}"
+            f"<div class=\"muted small\">{_e(event.get('actor', ''))}</div></td>"
+            "</tr>"
+        )
+    return "\n".join(rows)
+
+
 def _task_rows(tasks: list[dict[str, Any]]) -> str:
     active = [task for task in tasks if task.get("status") != "done"]
     if not active:
@@ -240,7 +257,7 @@ def render_dashboard(store: Any) -> str:
             _card(
                 "必交证据",
                 f"{evidence.get('required_passed', 0)}/{evidence.get('required', 0)}",
-                f"共 {evidence.get('total', 0)} 项；条件项 {evidence.get('conditional', 0)} 项",
+                f"共 {evidence.get('total', 0)} 项；已附加 {evidence.get('attached', 0)} 项",
                 _pct(evidence.get("required_passed", 0), evidence.get("required", 0)),
             ),
             _card(
@@ -275,6 +292,7 @@ def render_dashboard(store: Any) -> str:
 
     diagnosis_rows = _diagnosis_rows(diagnosis)
     task_rows = _task_rows(data["tasks"])
+    timeline_rows = _timeline_rows(status.get("timeline") or [])
     action_items = _action_items(data["actions"])
     active_tasks = sum(1 for task in data["tasks"] if task.get("status") != "done")
     done_tasks = sum(1 for task in data["tasks"] if task.get("status") == "done")
@@ -455,6 +473,15 @@ def render_dashboard(store: Any) -> str:
       <table>
         <thead><tr><th>ID</th><th>优先级</th><th>状态</th><th>负责人</th><th>任务</th></tr></thead>
         <tbody>{task_rows}</tbody>
+      </table>
+    </section>
+
+    <section class="panel wide">
+      <h2>最近事件</h2>
+      <p class="hint">状态变更、判型、证据附加、审查和预检都会写入时间线；完整记录见 <span class="mono">anxiaobei timeline</span>。</p>
+      <table>
+        <thead><tr><th>时间</th><th>类型</th><th>事件</th></tr></thead></thead>
+        <tbody>{timeline_rows}</tbody>
       </table>
     </section>
 
