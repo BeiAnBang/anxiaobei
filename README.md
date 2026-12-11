@@ -14,7 +14,7 @@
 
 **In one line: anxiaobei is a self-service filing agent for China AI compliance.**
 
-**能力一览**：判型（要不要办）· 证据台账 · 材料清单与审查 · 组包预检 · 备案后变更年检
+**能力一览**：要不要备案（办哪几项）· 证据台账 · 材料清单与审查 · 提交预检 · 备案后变更年检
 
 案小备是**面向企业自助申报**的中国 AI 合规 agent。它把一次申报拆成可执行、可跟踪的案件：
 
