@@ -20,7 +20,6 @@
 | `evidence-graph.md` | Mermaid 证据图谱 |
 | `review/latest.md` | 材料审查结果：1 个阻断（故意保留的占位符）+ 6 个警告 |
 | `preflight/latest.md` | 提交预检结果：因材料占位符和必交证据未通过而阻断 |
-| `dashboard.html` | 自包含案件看板：判型、进度、问题、任务和下一步 |
 
 ## 复现
 
@@ -37,7 +36,6 @@ python3 -m anxiaobei review examples/self-service-case \
   --materials examples/self-service-case/materials
 python3 -m anxiaobei preflight examples/self-service-case \
   --materials examples/self-service-case/materials
-python3 -m anxiaobei dashboard examples/self-service-case
 python3 -m anxiaobei doctor --case examples/self-service-case
 ```
 
@@ -56,4 +54,3 @@ python3 -m anxiaobei doctor --case examples/self-service-case
 - `materials/`：虚构材料；
 - `review/`：材料审查结果；
 - `preflight/`：提交预检结果；
-- `dashboard.html`：可在浏览器打开的案件看板，不依赖网络。

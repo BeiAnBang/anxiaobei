@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>AI、算法 备案 / 登记 · 自助申报 Skill</strong><br>
-  算法备案 · 生成式 AI 备案/登记 · 拟人化互动评估 · AI 标识 · 备案后合规<br>
+  全流程 AI 合规申报 Skill<br>
   <sub>A self-service skill for AI and algorithm filing/registration, AI labeling, and anthropomorphic-AI assessment.</sub>
 </p>
 
@@ -23,6 +23,12 @@ intake → 判型 → 证据 → 材料 → 内审 → 组包预检 → 属地�
 ```
 
 <p align="center"><img src="assets/diagram-flow.png" alt="案小备：五项能力与资源库" width="920"></p>
+
+*关注合规平权：算法备案、大模型备案、大模型登记——这三项合规能力，不该被信息差定价，每一家小团队都应该能自己办完。*
+
+*每一次监管收紧，成本总是先落到最没有议价权的团队身上——中介报价不低，流程却常常不够透明。*
+
+*我们站在公司和独立开发者这一侧：好的创意不该被信息差和合规成本埋没。*
 
 它直接回答下面这些问题：
 
@@ -215,7 +221,7 @@ python3 -m anxiaobei packet build ~/cases/our-ai --materials ~/cases/our-ai/mate
 
 每条命令都可以加 `--json`，方便接入内部工单系统或 CI。
 
-### 日常推进：任务、组合与看板
+### 日常推进：任务与组合
 
 ```bash
 # 查看任务，推进到进行中/完成/阻塞
@@ -230,18 +236,11 @@ python3 -m anxiaobei timeline ~/cases/our-ai --limit 20
 # 一次查看一个目录下的所有案件
 python3 -m anxiaobei cases ~/cases
 
-# 生成自包含、可打印、可内部分享的 HTML 看板
-python3 -m anxiaobei dashboard ~/cases/our-ai
-
 # 检查 Python、模板、PDF 工具和案件完整性
 python3 -m anxiaobei doctor --case ~/cases/our-ai
 ```
 
-看板输出到 `<案件>/dashboard.html`，不依赖网络或外部 JS，适合发给负责人、打印归档或作为周会材料。它只展示案件现状，不会自动提交或改变判型。
-
 状态机的默认路径是 `intake → diagnosed → preparing → review → ready → submitted → archived`。`ready` 要求最近一次提交预检没有阻断；`submitted` 还要求案件已处于 `ready`。确需越级时必须同时写 `--force` 和 `--reason`，事件仍会留在时间线里，方便审计。
-
-![案小备案件看板](assets/dashboard-preview.png)
 
 ### 命令地图
 
@@ -257,7 +256,6 @@ python3 -m anxiaobei doctor --case ~/cases/our-ai
 | 组包 | `packet build` | `packet/manifest.csv`、分目录材料、自动预检 |
 | 预检 | `preflight --packet <目录>` / `--materials <目录>` | `preflight/latest.json`、`preflight/latest.md` |
 | 组合 | `cases <目录>` | 多案件状态总览 |
-| 看板 | `dashboard` | `dashboard.html` |
 | 环境 | `doctor` / `doctor --case <目录>` | 依赖、模板、案件完整性诊断 |
 | 轨道 | `tracks` | 各事项的受理方与证据轨道 |
 
@@ -366,7 +364,6 @@ anxiaobei/
 │   ├── review.py                 # 材料解析、一致性审查
 │   ├── preflight.py              # 提交前预检
 │   ├── portfolio.py              # 多案件总览
-│   ├── dashboard.py              # 自包含 HTML 看板
 │   ├── doctor.py                 # 环境与案件诊断
 │   └── data/                     # wheel 安装用的内置模板副本
 ├── references/
@@ -384,11 +381,11 @@ anxiaobei/
 │   ├── build_packet.py           # 按证据台账组装提交包 + manifest
 │   ├── sync_package_data.py      # 同步模板到包内置数据
 │   └── selfcheck.sh              # 一键跑完结构、台账、链接、语法检查
-├── tests/                        # 判型、证据、审查、预检、看板、任务、打包单元测试
+├── tests/                        # 判型、证据、审查、预检、任务、打包单元测试
 ├── examples/
 │   ├── fictional-ai-news/        # 完整虚构样例：判型、计划、台账、题库、报告、清单
-│   └── self-service-case/        # 带本地命令产物和 HTML 看板的样例
-└── assets/                       # 品牌资产、功能示意图与看板预览
+│   └── self-service-case/        # 带本地命令产物的样例
+└── assets/                       # 品牌资产与功能示意图
 ```
 
 ### 重点文档
@@ -492,7 +489,7 @@ python3 scripts/build_packet.py \
 
 - 产品：面向企业的 AI 营销内容工具，Web + App；
 - 路径：生成式 AI 登记 + 算法备案 + 标识 + ICP/App 备案；
-- 产物：`case.json`、判型报告、46 项证据台账、10 项主张、材料审查、提交预检和 HTML 看板；
+- 产物：`case.json`、判型报告、46 项证据台账、10 项主张、材料审查和提交预检；
 - 材料中故意保留一处占位符和若干未通过证据，用来演示阻断项。
 
 两个样例演示的都是**材料之间怎么对上**，不是“照抄就能过”。所有公司、编号、数据均为虚构。

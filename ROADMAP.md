@@ -17,7 +17,6 @@
 | 提交预检 | 已完成 | 判型时效、事实、必交证据、主张、材料、manifest/SHA-256 |
 | 任务生命周期 | v2.3 | `task list/add/set`，支持 open/doing/blocked/done |
 | 多案件总览 | v2.3 | `cases <目录>`，一屏看多个产品线 |
-| 案件看板 | v2.3 | 自包含 `dashboard.html`，可打印、可内部分享 |
 | 环境诊断 | v2.3 | `doctor` 检查模板、PDF 工具和案件完整性 |
 | Python 包安装 | v2.3 | `pipx install .` / `pip install .`，提供 `anxiaobei` 命令 |
 | 证据文件闭环 | v2.4 | `evidence attach` 复制原件、登记路径/大小/SHA-256，自动校验被替换或缺失 |

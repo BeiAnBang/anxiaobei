@@ -301,10 +301,9 @@ python3 -m anxiaobei review ~/cases/our-ai --materials ~/cases/our-ai/materials
 python3 -m anxiaobei evidence check ~/cases/our-ai
 python3 -m anxiaobei claim check ~/cases/our-ai
 python3 -m anxiaobei task list ~/cases/our-ai
-python3 -m anxiaobei dashboard ~/cases/our-ai
 ```
 
-**输出**：内审问题清单、修订版材料、版本冻结记录；本地命令生成 `review/latest.md`、证据图谱和可分享的 `dashboard.html`。
+**输出**：内审问题清单、修订版材料、版本冻结记录；本地命令生成 `review/latest.md` 和证据图谱。
 
 **通过标准**：
 

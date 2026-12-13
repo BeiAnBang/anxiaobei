@@ -4,7 +4,6 @@ from pathlib import Path
 
 from anxiaobei.case import init_case
 from anxiaobei.diagnosis import apply_diagnosis
-from anxiaobei.evidence import init_evidence
 from tests.test_case import make_case
 
 
@@ -39,29 +38,6 @@ class TaskTests(unittest.TestCase):
             self.assertEqual(len(ids), len(set(ids)))
             self.assertIn(manual["id"], ids)
             self.assertGreater(len(ids), 1)
-
-
-class DashboardTests(unittest.TestCase):
-    def test_dashboard_is_self_contained_and_escaped(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            store = init_case(
-                Path(tmp) / "case",
-                name="<script>alert(1)</script>",
-                company="测试科技有限公司",
-                product="测试产品",
-            )
-            apply_diagnosis(store)
-            init_evidence(store)
-            from anxiaobei.dashboard import write_dashboard
-
-            path = write_dashboard(store)
-            text = path.read_text(encoding="utf-8")
-            self.assertIn("案小备案件看板", text)
-            self.assertIn("判型路径", text)
-            self.assertNotIn("<script>alert(1)</script>", text)
-            self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", text)
-            self.assertNotIn("/Users/", text)
-            self.assertIn("不保证审核通过", text)
 
 
 class PortfolioTests(unittest.TestCase):

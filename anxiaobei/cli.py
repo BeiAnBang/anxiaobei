@@ -23,7 +23,6 @@ from .constants import (
     TASK_STATUSES,
     TRACKS,
 )
-from .dashboard import write_dashboard
 from .doctor import render_doctor, run_doctor
 from .diagnosis import apply_diagnosis, render_markdown as render_diagnosis
 from .evidence import (
@@ -672,18 +671,6 @@ def cmd_cases(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_dashboard(args: argparse.Namespace) -> int:
-    store = _load(args.path)
-    output = Path(args.output) if args.output else None
-    path = write_dashboard(store, output)
-    if args.json:
-        _print_json({"path": str(path), "case_id": store.data.get("case_id", "")})
-    else:
-        print(f"已生成案件看板：{path}")
-        print("用浏览器打开即可查看；文件自包含，不依赖网络。")
-    return 0
-
-
 def cmd_doctor(args: argparse.Namespace) -> int:
     result = run_doctor(Path(args.case) if args.case else None)
     if args.json:
@@ -817,12 +804,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("root")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_cases)
-
-    p = sub.add_parser("dashboard", help="生成自包含的案件 HTML 看板")
-    p.add_argument("path")
-    p.add_argument("--output", help="输出路径，默认 <案件>/dashboard.html")
-    p.add_argument("--json", action="store_true")
-    p.set_defaults(func=cmd_dashboard)
 
     p = sub.add_parser("doctor", help="检查运行环境与案件完整性")
     p.add_argument("--case", help="同时检查一个案件目录")

@@ -121,7 +121,7 @@ python3 -m anxiaobei graph ~/cases/our-ai
 - `evidence attach` 会复制原件到 `<案件>/evidence-files/`，登记大小和 SHA-256；不要手工移动这个目录；
 - 附件被替换或删除时，`evidence check` 会报阻断；附加只把状态推进到“待审”，是否“通过”仍由复核人决定。
 
-### 3.3 任务、组合与看板
+### 3.3 任务、组合与状态
 
 ```bash
 # 任务：自动任务 + 自定义任务
@@ -137,9 +137,6 @@ python3 -m anxiaobei cases ~/cases
 python3 -m anxiaobei status ~/cases/our-ai --set review --reason "材料齐套，开始内审"
 python3 -m anxiaobei timeline ~/cases/our-ai --limit 20
 
-# 生成自包含 HTML 看板（默认写入 <案件>/dashboard.html）
-python3 -m anxiaobei dashboard ~/cases/our-ai
-
 # 环境与案件完整性
 python3 -m anxiaobei doctor --case ~/cases/our-ai
 ```
@@ -150,7 +147,6 @@ python3 -m anxiaobei doctor --case ~/cases/our-ai
 - 状态机默认路径是 `intake → diagnosed → preparing → review → ready → submitted → archived`；
 - `ready` 要求最近一次提交预检没有阻断，`submitted` 还要求案件已处于 `ready`；
 - 确需越级时用 `status --set ... --force --reason ...`，事件仍会写入时间线；
-- 看板是本地静态文件，适合内部分享和打印，不是审批结论，也不代表审核通过概率；
 - `cases` 只扫描目录下含 `case.json` 的案件，不递归猜测；
 - 安装为 Python 包后，所有命令可用 `anxiaobei` 替代 `python3 -m anxiaobei`。
 
@@ -184,7 +180,7 @@ python3 -m anxiaobei preflight ~/cases/our-ai --packet ~/cases/our-ai/packet
 
 ### 3.6 示例
 
-`examples/self-service-case/` 是一个完整的虚构案件，包含 `case.json`、判型报告、46 项证据、10 项主张、4 份材料、任务、审查、预检、时间线和 HTML 看板。它故意保留一处占位符和未通过证据，用来演示阻断项，不是“可提交模板”。
+`examples/self-service-case/` 是一个完整的虚构案件，包含 `case.json`、判型报告、46 项证据、10 项主张、4 份材料、任务、审查、预检和时间线。它故意保留一处占位符和未通过证据，用来演示阻断项，不是“可提交模板”。
 
 ---
 
