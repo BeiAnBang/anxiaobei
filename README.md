@@ -3,20 +3,20 @@
 <p align="center"><img src="assets/logo-anxiaobei-horizontal.svg" width="420" alt="案小备 · An Xiaobei"></p>
 
 <p align="center">
-  <strong>中国 AI 备案 · 企业自助申报 Skill</strong><br>
+  <strong>中国 AI 备案 / 登记 · 自助申报 Skill</strong><br>
   算法备案 · 生成式 AI 备案/登记 · 拟人化互动评估 · AI 标识 · 备案后合规<br>
   <sub>A self-service China AI filing skill for CAC algorithm filing, generative-AI filing/registration, AI labeling, and anthropomorphic-AI assessment.</sub>
 </p>
 
 ---
 
-**一句话：anxiaobei（案小备）是一个面向中国 AI 合规场景的「企业自助申报 Skill」。**
+**一句话：anxiaobei（案小备）是一个面向中国 AI 合规场景的「自助申报 Skill」。**
 
 **In one line: anxiaobei is a self-service filing skill for China AI compliance.**
 
 **能力一览**：要不要备案（办哪几项）· 证据台账 · 材料清单与审查 · 提交预检 · 备案后变更年检
 
-案小备是**面向企业自助申报**的中国 AI 合规 Skill。它把一次申报拆成可执行、可跟踪的案件：
+案小备是一个面向中国 AI 合规的**自助申报 Skill**。它把一次申报拆成可执行、可跟踪的案件：
 
 ```text
 intake → 判型 → 证据 → 材料 → 内审 → 组包预检 → 属地提交 → 备案后
