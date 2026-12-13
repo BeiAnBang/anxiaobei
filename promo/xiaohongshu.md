@@ -2,7 +2,7 @@
 
 **标题：免费开源！AI 备案自助 skill**
 
-配图：`../assets/diagram-flow-xiaohongshu.png`（1080×1440，竖版对话海报）
+配图：`../assets/diagram-flow-xiaohongshu.png`（1080×1920，竖版功能卡片海报）
 
 别急着找代申，先试试这个。
 

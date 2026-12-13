@@ -22,7 +22,7 @@
 intake → 判型 → 证据 → 材料 → 内审 → 组包预检 → 属地提交 → 备案后
 ```
 
-<p align="center"><img src="assets/diagram-flow.png" alt="案小备：免费开源的中国 AI 备案自助 Skill" width="920"></p>
+<p align="center"><img src="assets/diagram-flow.png" alt="案小备：五项功能与资源" width="920"></p>
 
 它直接回答下面这些问题：
 
@@ -364,7 +364,7 @@ anxiaobei/
 ├── examples/
 │   ├── fictional-ai-news/        # 完整虚构样例：判型、计划、台账、题库、报告、清单
 │   └── self-service-case/        # 带工作台产物和 HTML 看板的自主申报样例
-└── assets/                       # 品牌资产、机制示意图与看板预览
+└── assets/                       # 品牌资产、功能示意图与看板预览
 ```
 
 ### 重点文档
@@ -527,15 +527,15 @@ python3 scripts/validate_pack.py --links
 
 ## 品牌资产
 
-README 用的是横版主标。做封面、机制示意图或深色背景时，可以按场景选字标；PNG 为高清尺寸，字标带透明底，方便直接叠到海报和示意图上。
+README 用的是横版主标。做封面、功能示意图或深色背景时，可以按场景选字标；PNG 为高清尺寸，字标带透明底，方便直接叠到海报和示意图上。
 
 | 文件 | 说明 | 适用场景 |
 |---|---|---|
 | [横版主标 SVG](assets/logo-anxiaobei-horizontal.svg) / [PNG](assets/logo-anxiaobei-horizontal.png) | 深青底白字，2400×1200 | README、文章头图、封面 |
-| [深青字标 SVG](assets/logo-anxiaobei-wordmark-dark.svg) / [PNG](assets/logo-anxiaobei-wordmark-dark.png) | 透明底，2400×803 | 浅色背景、机制示意图、PPT |
+| [深青字标 SVG](assets/logo-anxiaobei-wordmark-dark.svg) / [PNG](assets/logo-anxiaobei-wordmark-dark.png) | 透明底，2400×803 | 浅色背景、功能示意图、PPT |
 | [白色字标 SVG](assets/logo-anxiaobei-wordmark-white.svg) / [PNG](assets/logo-anxiaobei-wordmark-white.png) | 透明底，2400×803 | 深色背景、视频角标、封面 |
-| [工作台横版](assets/diagram-flow.png) | 2400×1200，浅色对话 | CSDN、公众号、README |
-| [工作台竖版](assets/diagram-flow-xiaohongshu.png) | 1080×1440，深青对话 | 小红书封面、图文内页 |
+| [功能与资源横版](assets/diagram-flow.png) | 2400×1350（16:9），浅色功能卡片 | CSDN、公众号、README |
+| [功能与资源竖版](assets/diagram-flow-xiaohongshu.png) | 1080×1920（9:16），浅色功能卡片 | 小红书封面、图文内页 |
 
 ---
 
