@@ -1,8 +1,8 @@
 ---
 name: anxiaobei
 version: 2.4.0
-description: "An Xiaobei (案小备) is a self-service China AI filing agent for enterprises, with an installable skill and a zero-dependency CLI case workbench. It diagnoses whether a product needs CAC algorithm filing, generative-AI service filing or registration, anthropomorphic-interaction assessment, AI content labeling, ICP/App filing, MLPS or dual-new assessment; builds evidence-backed material packs; drafts security-assessment reports; reviews uploaded documents; guides the 2026 beian.cac.gov.cn workflow and local CAC submission; and manages post-filing changes, annual review and cancellation. Triggered by: 算法备案, 大模型备案, 大模型登记, 生成式AI备案, 深度合成备案, 拟人化互动, AI标识, 安全评估报告, 算法合规, 备案驳回, beian.cac"
-description_zh: "案小备（An Xiaobei）：面向企业自助申报的中国 AI 合规 agent，含可安装 skill 与零依赖 CLI 案件工作台。判断是否需要算法备案、生成式人工智能服务备案/登记、拟人化互动安全评估、AI 内容标识、ICP/App 备案、等保或双新评估；生成证据可核验的材料包；起草安全评估报告；审查上传材料；指导 2026 年备案系统与属地网信办递交；管理备案后变更、年度核验与注销。触发词：算法备案、大模型备案、大模型登记、生成式AI备案、深度合成备案、拟人化互动、AI标识、安全评估报告、算法合规、备案驳回"
+description: "An Xiaobei (案小备) is a self-service China AI filing skill for enterprises, with zero-dependency local commands for case files. It diagnoses whether a product needs CAC algorithm filing, generative-AI service filing or registration, anthropomorphic-interaction assessment, AI content labeling, ICP/App filing, MLPS or dual-new assessment; builds evidence-backed material packs; drafts security-assessment reports; reviews uploaded documents; guides the 2026 beian.cac.gov.cn workflow and local CAC submission; and manages post-filing changes, annual review and cancellation. Triggered by: 算法备案, 大模型备案, 大模型登记, 生成式AI备案, 深度合成备案, 拟人化互动, AI标识, 安全评估报告, 算法合规, 备案驳回, beian.cac"
+description_zh: "案小备（An Xiaobei）：面向中国 AI 备案的企业自助申报 Skill，附零依赖本地命令，用于案件、证据与预检留痕。判断是否需要算法备案、生成式人工智能服务备案/登记、拟人化互动安全评估、AI 内容标识、ICP/App 备案、等保或双新评估；生成证据可核验的材料包；起草安全评估报告；审查上传材料；指导 2026 年备案系统与属地网信办递交；管理备案后变更、年度核验与注销。触发词：算法备案、大模型备案、大模型登记、生成式AI备案、深度合成备案、拟人化互动、AI标识、安全评估报告、算法合规、备案驳回"
 user-invocable: true
 argument-hint: "描述产品形态、模型来源（自研/微调/API）、面向地区、内容形态、用户规模、是否涉及拟人化互动、已办资质（如：调用已备案模型的 AI 新闻摘要 App，面向境内公众，已有 ICP 备案）"
 agent_created: true
@@ -54,9 +54,9 @@ agent_created: true
 
 ---
 
-## 三、可执行工作台：先建案件，再谈话
+## 三、本地案件目录：先建案件，再谈话
 
-本 skill 自带零依赖 Python 工作台 `python3 -m anxiaobei`。当用户是在真实企业里准备申报，而不是只问概念时，优先建案件目录。它把“判型—证据—材料—审查—预检”变成可复现的文件，不依赖聊天记录。
+本 skill 自带零依赖 Python 命令 `python3 -m anxiaobei`。当用户是在真实企业里准备申报，而不是只问概念时，优先建案件目录。它把“判型—证据—材料—审查—预检”变成可复现的文件，不依赖聊天记录。
 
 ### 3.1 建案与判型
 
@@ -588,16 +588,16 @@ python3 scripts/validate_pack.py --evidence 你的台账.csv --packet ./提交�
 | 合规日历 | [compliance-calendar.csv](references/templates/compliance-calendar.csv) |
 | 风险登记 | [risk-register.csv](references/templates/risk-register.csv) |
 | 填好的虚构样例 | [examples/fictional-ai-news/](examples/fictional-ai-news/) |
-| 带案件工作台产物的示例 | [examples/self-service-case/](examples/self-service-case/) |
-| 可执行工作台 | `python3 -m anxiaobei` 或安装后的 `anxiaobei`；源码在 [anxiaobei/](anxiaobei/) |
-| 工作台测试 | `python3 -m unittest discover -s tests`；用例在 [tests/](tests/) |
+| 带本地命令产物的示例 | [examples/self-service-case/](examples/self-service-case/) |
+| 本地命令 | `python3 -m anxiaobei` 或安装后的 `anxiaobei`；源码在 [anxiaobei/](anxiaobei/) |
+| 命令测试 | `python3 -m unittest discover -s tests`；用例在 [tests/](tests/) |
 | 校验与组包脚本 | [scripts/validate_pack.py](scripts/validate_pack.py)、[scripts/build_packet.py](scripts/build_packet.py) |
 
 ---
 
 ## 十五、按需加载
 
-- 用户说“帮我建个案/跟踪进度/留痕” → 用 `python3 -m anxiaobei` 建案件，按第三步工作台顺序执行。
+- 用户说“帮我建个案/跟踪进度/留痕” → 用 `python3 -m anxiaobei` 建案件，按第三步的本地命令顺序执行。
 - 用户说“要办什么/怎么判” → 读 decision-tree、scenarios、service-lines、official-names，并优先用 `diagnose` 产出确定性判型。
 - 用户说“材料/清单/缺什么” → 读 material-checklist、evidence-register、consistency-matrix、对应专项材料文档。
 - 用户说“给我模板/台账” → 读 templates/README，按材料类型选 T-01—T-15 和 ledgers/。

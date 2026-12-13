@@ -3,26 +3,26 @@
 <p align="center"><img src="assets/logo-anxiaobei-horizontal.svg" width="420" alt="案小备 · An Xiaobei"></p>
 
 <p align="center">
-  <strong>面向企业自助申报的中国 AI 合规 agent</strong><br>
+  <strong>中国 AI 备案 · 企业自助申报 Skill</strong><br>
   算法备案 · 生成式 AI 备案/登记 · 拟人化互动评估 · AI 标识 · 备案后合规<br>
-  <sub>Self-service China AI filing agent for CAC algorithm filing, generative-AI filing/registration, AI labeling, and anthropomorphic-AI assessment.</sub>
+  <sub>A self-service China AI filing skill for CAC algorithm filing, generative-AI filing/registration, AI labeling, and anthropomorphic-AI assessment.</sub>
 </p>
 
 ---
 
-**一句话：anxiaobei（案小备）是一个面向中国 AI 合规场景的「企业自助申报 agent」。**
+**一句话：anxiaobei（案小备）是一个面向中国 AI 合规场景的「企业自助申报 Skill」。**
 
-**In one line: anxiaobei is a self-service filing agent for China AI compliance.**
+**In one line: anxiaobei is a self-service filing skill for China AI compliance.**
 
 **能力一览**：要不要备案（办哪几项）· 证据台账 · 材料清单与审查 · 提交预检 · 备案后变更年检
 
-案小备是**面向企业自助申报**的中国 AI 合规 agent。它把一次申报拆成可执行、可跟踪的案件：
+案小备是**面向企业自助申报**的中国 AI 合规 Skill。它把一次申报拆成可执行、可跟踪的案件：
 
 ```text
 intake → 判型 → 证据 → 材料 → 内审 → 组包预检 → 属地提交 → 备案后
 ```
 
-<p align="center"><img src="assets/diagram-flow.png" alt="案小备：五项功能与资源" width="920"></p>
+<p align="center"><img src="assets/diagram-flow.png" alt="案小备：五项能力与资源库" width="920"></p>
 
 它直接回答下面这些问题：
 
@@ -32,10 +32,7 @@ intake → 判型 → 证据 → 材料 → 内审 → 组包预检 → 属地�
 - 系统里怎么填？材料交给谁？被退回了怎么改？
 - 拿到编号之后，变更、年度自查/核验、标识、日志怎么管？
 
-企业自助团队可以用两种方式使用它：
-
-1. **Agent 模式**：安装 `SKILL.md`，让宿主 agent 按流程提问、判型、起草和审查；
-2. **CLI 工作台**：用仓库自带的零依赖 Python 命令建立案件目录，把判型、证据、材料审查和提交预检留痕。
+装进支持 skills 的 AI 助手，直接对话就能判型、列材料、做预检。仓库自带零依赖命令，用来把案件、证据和审查结果留在本地，不依赖聊天记录。
 
 > 法律定性、计数、一致性检查和预检由确定性代码完成；LLM 只负责起草、解释和把结果翻译成业务语言。工具不代替企业提交，不承诺审核通过。
 
@@ -61,7 +58,7 @@ intake → 判型 → 证据 → 材料 → 内审 → 组包预检 → 属地�
 
 ## 安装
 
-案小备是一个标准 skill 目录，根目录有 `SKILL.md`。把整个仓库放到宿主 agent 的 skills 目录即可。
+案小备是一个标准 skill 目录，根目录有 `SKILL.md`。把整个仓库放到 AI 助手的 skills 目录即可。
 
 ### Claude Code / 通用
 
@@ -100,7 +97,7 @@ ln -s /path/to/anxiaobei ~/.trae-cn/skills/anxiaobei
 
 ### 作为 Python 工具安装（可选）
 
-如果企业团队想直接在终端使用案件工作台，而不是通过宿主 agent，可安装为独立命令：
+如果团队想直接在终端使用这些本地命令，可安装为独立命令：
 
 ```bash
 # 在仓库目录
@@ -173,9 +170,9 @@ anxiaobei doctor
 
 ---
 
-## 可执行工作台（CLI）
+## 本地命令（CLI，可选）
 
-案小备自带一个零依赖 Python 工作台，把申报做成一个自包含的案件目录。适合企业自己跑、内网跑，或作为 agent 的确定性底座。
+案小备自带零依赖 Python 命令，把申报做成一个自包含的案件目录。适合企业自己跑、内网跑；在对话里需要留痕时，也可以直接调用。
 
 要求：Python 3.10+。不需要安装第三方包。以下命令同时支持 `python3 -m anxiaobei` 和安装后的 `anxiaobei`。
 
@@ -335,7 +332,7 @@ anxiaobei/
 ├── SKILL.md                      # skill 主文件：角色、流程、判型、输出标准
 ├── README.md                     # 本文件
 ├── pyproject.toml                # Python 包与 anxiaobei 命令入口
-├── anxiaobei/                    # 零依赖 Python 工作台
+├── anxiaobei/                    # 零依赖 Python 命令
 │   ├── cli.py                    # 命令入口
 │   ├── case.py                   # 案件目录、单一事实表、任务、下一步
 │   ├── diagnosis.py              # 确定性判型引擎
@@ -363,7 +360,7 @@ anxiaobei/
 ├── tests/                        # 判型、证据、审查、预检、看板、任务、打包单元测试
 ├── examples/
 │   ├── fictional-ai-news/        # 完整虚构样例：判型、计划、台账、题库、报告、清单
-│   └── self-service-case/        # 带工作台产物和 HTML 看板的自主申报样例
+│   └── self-service-case/        # 带本地命令产物和 HTML 看板的样例
 └── assets/                       # 品牌资产、功能示意图与看板预览
 ```
 
@@ -414,13 +411,13 @@ python3 scripts/validate_pack.py --links
 # 一次跑完结构、模板、台账、链接、示例证据与脚本语法
 bash scripts/selfcheck.sh
 
-# 工作台单元测试
+# 本地命令单元测试
 python3 -m unittest discover -s tests
 ```
 
 ### 组装提交包
 
-优先用案件工作台：它读取具体案件的 `evidence.csv`，优先使用 `evidence attach` 登记的附件，组包后自动跑提交预检。
+优先用本地命令：它读取具体案件的 `evidence.csv`，优先使用 `evidence attach` 登记的附件，组包后自动跑提交预检。
 
 ```bash
 python3 -m anxiaobei packet build ~/cases/our-ai \
@@ -463,7 +460,7 @@ python3 scripts/build_packet.py \
 - 路径：生成式 AI 服务登记 + 算法备案（个性化推送/排序）+ 标识；
 - 内容：判型、项目计划、证据台账、题库字段、31 类矩阵、安全措施说明、提交清单。
 
-[examples/self-service-case](examples/self-service-case/) 是带完整案件工作台产物的自助申报样例：
+[examples/self-service-case](examples/self-service-case/) 是带完整本地命令产物的自助申报样例：
 
 - 产品：面向企业的 AI 营销内容工具，Web + App；
 - 路径：生成式 AI 登记 + 算法备案 + 标识 + ICP/App 备案；
@@ -534,8 +531,8 @@ README 用的是横版主标。做封面、功能示意图或深色背景时，�
 | [横版主标 SVG](assets/logo-anxiaobei-horizontal.svg) / [PNG](assets/logo-anxiaobei-horizontal.png) | 深青底白字，2400×1200 | README、文章头图、封面 |
 | [深青字标 SVG](assets/logo-anxiaobei-wordmark-dark.svg) / [PNG](assets/logo-anxiaobei-wordmark-dark.png) | 透明底，2400×803 | 浅色背景、功能示意图、PPT |
 | [白色字标 SVG](assets/logo-anxiaobei-wordmark-white.svg) / [PNG](assets/logo-anxiaobei-wordmark-white.png) | 透明底，2400×803 | 深色背景、视频角标、封面 |
-| [功能与资源横版](assets/diagram-flow.png) | 2400×1350（16:9），浅色功能卡片 | CSDN、公众号、README |
-| [功能与资源竖版](assets/diagram-flow-xiaohongshu.png) | 1080×1920（9:16），浅色功能卡片 | 小红书封面、图文内页 |
+| [能力与资源横版](assets/diagram-flow.png) | 2400×1350（16:9），浅色功能卡片 | CSDN、公众号、README |
+| [能力与资源竖版](assets/diagram-flow-xiaohongshu.png) | 1080×1440（3:4），浅色功能卡片 | 小红书封面、图文内页 |
 
 ---
 

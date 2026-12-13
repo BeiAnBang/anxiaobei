@@ -2,13 +2,13 @@
 
 **标题：免费开源！AI 备案自助 skill**
 
-配图：`../assets/diagram-flow-xiaohongshu.png`（1080×1920，竖版功能卡片海报）
+配图：`../assets/diagram-flow-xiaohongshu.png`（1080×1440，3:4 竖版功能卡片海报）
 
 别急着找代申，先试试这个。
 
 最近挖到一个挺实在的开源项目：**案小备（anxiaobei）**。
 
-它不是卖课，也不是代申机构，而是一个能接入支持 skills 的 AI 助手的 **skill**，外加一个零依赖 Python CLI 工作台。
+它不是卖课，也不是代申机构，而是一个装进支持 skills 的 AI 助手的 **skill**：直接对话就能判型、列材料、做预检，案件和证据留在本地。
 
 一句话：**把中国 AI 备案拆成自己能跑的流程。**
 

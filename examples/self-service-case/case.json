@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "case_id": "case-智绘营销内容中台-20261202",
+  "case_id": "case-智绘营销助手-20261202",
   "created_at": "2026-12-02T15:54:54+08:00",
   "updated_at": "2026-12-03T11:47:04+08:00",
   "status": "preparing",
   "project": {
-    "name": "智绘营销内容中台",
+    "name": "智绘营销助手",
     "company": "杭州云笺科技有限公司",
     "owner": "",
     "safety_officer": "周宁",
