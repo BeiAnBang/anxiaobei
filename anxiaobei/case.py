@@ -1,4 +1,4 @@
-"""案件工作台：初始化、状态、单一事实表、任务和下一步。"""
+"""案件目录：初始化、状态、单一事实表、任务和下一步。"""
 
 from __future__ import annotations
 
@@ -741,7 +741,7 @@ def init_case(
 
 
 def _write_case_readme(store: CaseStore) -> None:
-    text = f"""# 案件工作台：{store.data.get('project', {}).get('name') or store.data.get('case_id')}
+    text = f"""# 案件目录：{store.data.get('project', {}).get('name') or store.data.get('case_id')}
 
 本目录由案小备创建，所有材料都围绕 `case.json` 中的单一事实表维护。
 

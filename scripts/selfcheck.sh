@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 案小备仓库自检：结构、模板、台账、链接、工作台、示例证据、脚本语法。
+# 案小备仓库自检：结构、模板、台账、链接、本地命令、示例证据、脚本语法。
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -12,11 +12,11 @@ echo "== 2/6 示例证据台账 =="
 python3 scripts/validate_pack.py --evidence examples/fictional-ai-news/evidence-index.csv
 
 echo
-echo "== 3/6 工作台单元测试 =="
+echo "== 3/6 本地命令单元测试 =="
 python3 -m unittest discover -s tests
 
 echo
-echo "== 4/6 工作台示例案件 =="
+echo "== 4/6 本地命令示例案件 =="
 python3 -m anxiaobei status examples/self-service-case --json >/dev/null
 python3 -m anxiaobei evidence check examples/self-service-case --json >/dev/null
 

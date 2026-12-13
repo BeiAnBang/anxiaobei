@@ -1,0 +1,14 @@
+id,project,url,type,scale,license,borrowed,adopted_in,not_adopted,checked_on
+anthropics-skills,anthropics/skills,https://github.com/anthropics/skills,官方示例集,官方 Skill 示例，按目录自包含,见各 skill 目录,SKILL.md + scripts + references 的自包含目录；按需加载的渐进披露,SKILL.md;scripts;references,创意、设计类示例,2026-12-14
+alirezarezvani-claude-skills,alirezarezvani/claude-skills,https://github.com/alirezarezvani/claude-skills,通用 Skill 合集,435 个 Skill，13 个宿主,MIT,用平实问法测试 skill 是否被加载，并公开验证结果,SKILL.md;tests,多插件市场式拆分,2026-12-14
+sushegaad-grc-skills,Sushegaad/Claude-Skills-Governance-Risk-and-Compliance,https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance,合规 Skill 集,36 个 Skill；180 个测试用例、902 条断言,MIT,按框架拆分能力；用可验证断言评测，而不是只写说明,tests;scripts/validate_pack.py;references/laws,对外宣称通过率分数,2026-12-14
+thomasmore-legal-skills,ThomasMoreAI/legal-skills-open,https://github.com/ThomasMoreAI/legal-skills-open,法律 Skill 库,"18,000+ Skill，54 个法域，410+ 插件",Apache-2.0,多法域目录；贡献友好；不锁定宿主,references/laws/local-authorities.csv;README.md,覆盖 54 个法域,2026-12-14
+vn-law-check,mhfed/vn-law-check,https://github.com/mhfed/vn-law-check,上线前合规审计,网站 + App，支持 6 个宿主,MIT,上线前检查清单；先给风险位置，再给修改建议,references/workflow;anxiaobei/preflight.py,源码级隐私扫描,2026-12-14
+lgpd-skills,goul4rt/lgpd-skills,https://github.com/goul4rt/lgpd-skills,隐私工程 Skill 工具包,模块化工具包，5 个宿主，带 CI,MIT,模块化拆分；CI 自检；宿主无关,scripts/selfcheck.sh;tests,巴西 LGPD 专属条款,2026-12-14
+sprinto-compliance-skills,goSprinto/compliance-skills,https://github.com/goSprinto/compliance-skills,合规 Skill,PII 检测，覆盖 8 部法规,MIT,在规划、生成、仓库审计阶段自动触发,SKILL.md;references/diagnosis,PII 扫描器实现,2026-12-14
+openaccountants,openaccountants/openaccountants,https://github.com/openaccountants/openaccountants,财税 Skill 库,100+ 经具名会计师审核；34 名会计师、28 个国家/地区、283 个法域,AGPL-3.0,每个数字链接到官方来源；具名复核；发布前校验,references/laws/official-sources.csv;anxiaobei/evidence.py,外部具名审核人背书,2026-12-14
+bagelhole-devops-security,BagelHole/DevOps-Security-Agent-Skills,https://github.com/BagelHole/DevOps-Security-Agent-Skills,DevOps / 安全 Skill 集,160+ 个 Skill,MIT,30 秒安装；按目录编目；一眼能找到入口,README.md;assets/diagram-flow.png,160+ 细分 Skill,2026-12-14
+borghei-claude-skills,borghei/Claude-Skills,https://github.com/borghei/Claude-Skills,通用 Skill 集,411 个 Skill,Commons Clause + MIT,单入口；按职能编目；用一句话说明适用对象,README.md;SKILL.md,按职能拆成 411 个入口,2026-12-14
+bettermen-algorithm-filing,bettermen/algorithm-filing,https://github.com/bettermen/algorithm-filing,算法备案 Skill,1 个 Skill，6 个参考文件,MIT（README 声明，无 LICENSE 文件）,备案类型判定、20 项材料清单、安全评估报告框架、驳回应对、备案后合规,references;LICENSE,仅文档、无本地证据闭环,2026-12-14
+composio-awesome-claude-skills,ComposioHQ/awesome-claude-skills,https://github.com/ComposioHQ/awesome-claude-skills,精选索引,社区 Skill 索引,见仓库,分类索引；安装入口；把发现成本降到一个页面,references/prior-art;README.md,复制整份清单,2026-12-14
+travisvn-awesome-claude-skills,travisvn/awesome-claude-skills,https://github.com/travisvn/awesome-claude-skills,精选索引,社区 Skill 索引，标注更新时间,见仓库,标注更新时间；欢迎 PR；保持索引可维护,references/prior-art;README.md,复制整份清单,2026-12-14

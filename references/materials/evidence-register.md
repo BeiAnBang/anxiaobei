@@ -47,7 +47,7 @@
 | `status` | `待证` / `已证` / `不适用` |
 | `owner` | 该主张的负责人 |
 
-工作台命令：
+本地命令：
 
 ```bash
 python3 -m anxiaobei evidence init 案件目录

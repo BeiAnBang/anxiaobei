@@ -3,20 +3,20 @@
 <p align="center"><img src="assets/logo-anxiaobei-horizontal.svg" width="420" alt="案小备 · An Xiaobei"></p>
 
 <p align="center">
-  <strong>中国 AI 备案 / 登记 · 自助申报 Skill</strong><br>
+  <strong>AI、算法 备案 / 登记 · 自助申报 Skill</strong><br>
   算法备案 · 生成式 AI 备案/登记 · 拟人化互动评估 · AI 标识 · 备案后合规<br>
-  <sub>A self-service China AI filing skill for CAC algorithm filing, generative-AI filing/registration, AI labeling, and anthropomorphic-AI assessment.</sub>
+  <sub>A self-service skill for AI and algorithm filing/registration, AI labeling, and anthropomorphic-AI assessment.</sub>
 </p>
 
 ---
 
-**一句话：anxiaobei（案小备）是一个面向中国 AI 合规场景的「自助申报 Skill」。**
+**一句话：anxiaobei（案小备）是一个面向 AI 合规场景的「自助申报 Skill」。**
 
-**In one line: anxiaobei is a self-service filing skill for China AI compliance.**
+**In one line: anxiaobei is a self-service skill for AI filing and registration.**
 
 **能力一览**：要不要备案（办哪几项）· 证据台账 · 材料清单与审查 · 提交预检 · 备案后变更年检
 
-案小备是一个面向中国 AI 合规的**自助申报 Skill**。它把一次申报拆成可执行、可跟踪的案件：
+案小备是一个面向 AI 合规的**自助申报 Skill**。它把一次申报拆成可执行、可跟踪的案件：
 
 ```text
 intake → 判型 → 证据 → 材料 → 内审 → 组包预检 → 属地提交 → 备案后
@@ -325,6 +325,32 @@ python3 -m anxiaobei doctor --case ~/cases/our-ai
 
 ---
 
+## 同类 Skill 调研（13 个）
+
+为了把 Skill 工程做扎实，我们调研了 13 个公开的同类项目：11 个 Skill 仓库 + 2 个精选索引。这 13 个里，直接做境内备案 / 登记的只有 1 个（`bettermen/algorithm-filing`）；其余提供的是 Skill 工程、评测、来源治理和贡献流程上的经验。
+
+我们从里面拆出六条能落地的做法：自包含目录、平实问法触发、可验证断言、关键结论回到官方来源、上线前预检、贡献友好。没有照搬多 Skill 市场、通过率营销、自动提交和外部具名审核背书。
+
+| 项目 | 规模（自述） | 我们借鉴了什么 |
+|---|---|---|
+| [anthropics/skills](https://github.com/anthropics/skills) | 官方示例集 | 自包含目录；`SKILL.md` + scripts + references |
+| [alirezarezvani/claude-skills](https://github.com/alirezarezvani/claude-skills) | 435 个 Skill / 13 个宿主 | 用平实问法测试触发；公开验证结果 |
+| [Sushegaad/GRC Skills](https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance) | 36 个 Skill / 902 条断言 | 按框架拆分；用可验证断言评测 |
+| [ThomasMoreAI/legal-skills-open](https://github.com/ThomasMoreAI/legal-skills-open) | 18,000+ Skill / 54 个法域 | 多法域目录；贡献友好；不锁定宿主 |
+| [mhfed/vn-law-check](https://github.com/mhfed/vn-law-check) | 网站 + App / 6 个宿主 | 上线前检查清单；先定位风险再给建议 |
+| [goul4rt/lgpd-skills](https://github.com/goul4rt/lgpd-skills) | 模块化 / 5 个宿主 | 模块化拆分；CI 自检 |
+| [goSprinto/compliance-skills](https://github.com/goSprinto/compliance-skills) | 覆盖 8 部法规 | 在规划、生成、审计阶段自动触发 |
+| [openaccountants/openaccountants](https://github.com/openaccountants/openaccountants) | 100+ 审核通过 / 283 个法域 | 来源逐条可查；具名复核 |
+| [BagelHole/DevOps-Security-Agent-Skills](https://github.com/BagelHole/DevOps-Security-Agent-Skills) | 160+ 个 Skill | 30 秒安装；按目录编目 |
+| [borghei/Claude-Skills](https://github.com/borghei/Claude-Skills) | 411 个 Skill | 单入口；按职能编目 |
+| [bettermen/algorithm-filing](https://github.com/bettermen/algorithm-filing) | 1 个 Skill / 6 个参考文件 | 判型、材料清单、报告框架、驳回、备案后 |
+| [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) | 精选索引 | 分类索引；安装入口 |
+| [travisvn/awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills) | 精选索引 | 标注更新时间；欢迎 PR |
+
+完整记录见 [同类 Skill 调研](references/prior-art/skill-survey.md)：每个项目借鉴了什么、没照搬什么、覆盖缺口在哪；结构化数据见 [skill-survey.csv](references/prior-art/skill-survey.csv)。
+
+---
+
 ## 仓库里有什么
 
 ```text
@@ -348,6 +374,7 @@ anxiaobei/
 │   ├── diagnosis/                # 判型决策树、常见场景、服务分型
 │   ├── materials/                # 材料清单、算法/登记材料、文书模板、证据台账、一致性矩阵、提交包
 │   ├── reports/                  # 安全评估报告框架
+│   ├── prior-art/                # 同类 Skill 调研、借鉴点、未照搬清单
 │   ├── workflow/                 # 系统填报、排期投入、官方答疑、驳回、备案后、全流程走查
 │   └── templates/                # 表单字段、公示、关键词、题库、风险表、日历、计划
 │       ├── documents/            # 15 份可填写文书模板
@@ -371,6 +398,7 @@ anxiaobei/
 | [法规与标准](references/laws/laws-and-standards.md) | 法律层级、条款、国标量化要求、罚则、引用规则 |
 | [官方来源](references/laws/official-sources.csv) | 28 条已核验的官方链接、发布日期、施行日期 |
 | [属地联系方式](references/laws/local-authorities.md) | 31 个省（区、市）及兵团网信部门官网、地方网信页、举报中心、咨询电话；结构化数据见 [local-authorities.csv](references/laws/local-authorities.csv) |
+| [同类 Skill 调研](references/prior-art/skill-survey.md) | 13 个公开项目的做法、借鉴点与未照搬清单；结构化数据见 [skill-survey.csv](references/prior-art/skill-survey.csv) |
 | [判型决策树](references/diagnosis/decision-tree.md) | 从“要不要办”到“办哪几项” |
 | [常见产品场景](references/diagnosis/scenarios.md) | 聊天助手、API 套壳、AI 搜索、陪伴、数字人、绘画、出海等 15 类场景 |
 | [材料清单](references/materials/material-checklist.md) | 按路径分组的证据要求与验收标准 |
@@ -489,17 +517,17 @@ v2.4 已经补上证据文件闭环（`evidence attach` + SHA-256）、一键组
 
 ---
 
-## 参与
+## 参与与贡献
 
-法规、属地口径、系统入口和材料要求一直在变，仓库里的内容也需要跟着更新。
+**欢迎补充。** 法规、属地口径、系统入口和材料要求一直在变，这个仓库靠实际办理经验往前滚。你不用会写代码：办过哪条线、卡在哪一步、属地让补什么、哪个链接打不开，随手开个 Issue 写几句，后面的人就能少踩一个坑。愿意直接改文档或代码，也欢迎 PR；案例适合沉淀的话，可以一起整理成 `examples/` 下的匿名样例。
 
-不用会写代码。办过哪条线、卡在哪一步、属地让补什么、哪个链接打不开，随手开个 Issue 写几句就行，后面的人能少踩一个坑。愿意直接改文档或代码，也欢迎 PR；案例适合沉淀的话，可以一起整理成 `examples/` 下的匿名样例。
-
-常收到的问题大概是这几类：
+尤其欢迎这几类补充：
 
 - 你实际办过的备案或登记，时间线和补正过程；
 - 文档里的错别字、过期链接、前后矛盾；
 - 新规、新国标、属地材料清单或系统入口变化；
+- 你用过或维护的同类 Skill、模板、检查器，愿意被收录进 [同类 Skill 调研](references/prior-art/skill-survey.md)；
+- 别的 Skill 里值得迁移的做法：触发词、评测、安装、来源治理、贡献流程；
 - 功能建议和 Bug。
 
 写 Issue 时带上这几项就够了：
@@ -518,6 +546,13 @@ Issue 入口：<https://github.com/BeiAnBang/anxiaobei/issues>
 
 ```bash
 python3 scripts/validate_pack.py --links
+python3 -m unittest discover -s tests
+```
+
+改动同类调研条目时，同步更新 CSV、Markdown 和日期，再跑：
+
+```bash
+python3 -m unittest tests.test_prior_art
 ```
 
 ---
@@ -540,7 +575,7 @@ README 用的是横版主标。做封面、功能示意图或深色背景时，�
 
 - 文档、规则、模板与示例：CC BY-SA 4.0
 - 代码与脚本：Apache-2.0
-- 基于 [bettermen/algorithm-filing](https://github.com/bettermen/algorithm-filing)（MIT）扩展
+- 基于 [bettermen/algorithm-filing](https://github.com/bettermen/algorithm-filing) 的公开流程框架扩展（原项目 README 声明 MIT）
 
 完整说明见 [LICENSE](LICENSE)。
 

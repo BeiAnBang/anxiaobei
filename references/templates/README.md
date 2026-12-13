@@ -77,7 +77,7 @@
 | [test-set.csv](test-set.csv) | 36 行示例题库（仅结构演示） |
 | [risk-taxonomy.csv](risk-taxonomy.csv) | 31 类风险与最低题量/词量 |
 | [evidence-index.csv](evidence-index.csv) | 72 项主证据台账 |
-| [claims-template.csv](claims-template.csv) | 16 项标准主张—证据映射，工作台初始化时按判型筛选 |
+| [claims-template.csv](claims-template.csv) | 16 项标准主张—证据映射，本地命令初始化时按判型筛选 |
 | [compliance-calendar.csv](compliance-calendar.csv) | 备案后合规日历 |
 | [risk-register.csv](risk-register.csv) | 风险登记册 |
 | [project-plan.yaml](project-plan.yaml) | 项目计划模板 |

@@ -21,7 +21,7 @@ Copyright (c) 2026 BeiAnBang
 
 ## 第三方与参考材料
 
-- 本仓库基于 [bettermen/algorithm-filing](https://github.com/bettermen/algorithm-filing)（MIT）的部分思路与结构扩展；原项目版权归其作者所有，MIT 许可文本见原仓库。
+- 本仓库基于 [bettermen/algorithm-filing](https://github.com/bettermen/algorithm-filing) 的公开流程框架扩展；原项目 README 声明 MIT，仓库未附独立 LICENSE 文件，原项目版权归其作者所有。
 - 法规、国家标准、官方公告、官方模板的版权归原权利人；本仓库仅作引用、索引与实务解读，不主张对官方文本的版权。
 - 引用的第三方指南、文章、图片，按原许可使用；如权利人认为使用不当，请联系删除。
 

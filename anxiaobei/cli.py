@@ -718,12 +718,12 @@ def cmd_tracks(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="anxiaobei",
-        description="案小备：面向企业自助申报的中国 AI 合规 agent。",
+        description="案小备：AI、算法备案 / 登记的自助申报 Skill。",
     )
     parser.add_argument("--version", action="version", version=f"anxiaobei {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p = sub.add_parser("init", help="创建案件工作台")
+    p = sub.add_parser("init", help="创建案件目录")
     p.add_argument("path")
     p.add_argument("--name", default="", help="项目名称")
     p.add_argument("--company", default="", help="主体全称")

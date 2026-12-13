@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "anxiaobei"
 version = "2.4.0"
-description = "面向企业自助申报的中国 AI 合规案件工作台"
+description = "AI、算法备案 / 登记的自助申报 Skill，附零依赖本地命令"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }

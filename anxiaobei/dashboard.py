@@ -417,7 +417,7 @@ def render_dashboard(store: Any) -> str:
     <header class="top">
       <div class="brand">
         <div class="mark">备</div>
-        <div><strong>案小备</strong><small>企业自助申报工作台</small></div>
+        <div><strong>案小备</strong><small>自助申报 · 本地案件</small></div>
       </div>
       <div class="meta">
         <span class="badge {status_tone}">{_e(status_label)}</span>
